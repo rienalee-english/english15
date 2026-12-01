@@ -80,6 +80,10 @@ input,textarea{width:100%;font:16px "Noto Sans KR";padding:11px 13px;border-radi
 .empty{color:var(--mute);padding:20px 0}
 button:disabled{opacity:.4;cursor:default}
 nav[hidden]{display:none}
+.prog{margin-bottom:14px}.prog b{font-family:Figtree,sans-serif}
+.pbar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--hi));border-radius:99px}
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.grad{border:3px solid var(--hi)}
 .btn.rec{background:var(--bad);color:#fff;border-color:var(--bad)}
 .mres{background:light-dark(#f4f6fc,#20284d);border-radius:14px;padding:12px 16px;margin-top:12px}
 .g{color:var(--ok)}.r{color:var(--bad);text-decoration:underline wavy;text-underline-offset:4px;cursor:pointer}
@@ -130,10 +134,86 @@ const V=[
 {r:'전도서 3:1',t:'지혜',en:'For everything there is a season, and a time for every purpose under heaven.',ko:'모든 일에는 때가 있다.',tk:'There’s a time for everything.',tko:'다 때가 있어요.'},
 {r:'베드로전서 5:7',t:'위로',en:'Casting all your worries on him, because he cares for you.',ko:'걱정을 다 주께 맡기라. 그가 너희를 돌보신다.',tk:'I really care about you.',tko:'나는 당신을 정말 아껴요.'},
 {r:'마태복음 28:20',t:'위로',en:'Behold, I am with you always, even to the end of the age.',ko:'보라, 내가 세상 끝날까지 항상 너희와 함께 있다.',tk:'I’m here for you.',tko:'내가 곁에 있을게요.'},
-{r:'야고보서 1:19',t:'지혜',en:'Everyone must be quick to hear, slow to speak, and slow to anger.',ko:'듣기는 빨리, 말하기는 천천히, 화내기는 더디 하라.',tk:'I’m all ears.',tko:'잘 듣고 있어요. 말해 보세요.'},
+{r:'야고보서 1:19',t:'지혜',en:'Let every man be swift to hear, slow to speak, and slow to anger;',ko:'듣기는 빨리, 말하기는 천천히, 화내기는 더디 하라.',tk:'I’m all ears.',tko:'잘 듣고 있어요. 말해 보세요.'},
 {r:'에베소서 4:32',t:'사랑',en:'And be kind to one another, tender hearted, forgiving each other.',ko:'서로 친절하고 불쌍히 여기며 서로 용서하라.',tk:'No hard feelings.',tko:'마음에 담아 두지 않을게요.'},
 {r:'마태복음 19:26',t:'용기',en:'With men this is impossible, but with God all things are possible.',ko:'사람으로는 할 수 없으나 하나님으로는 모든 것이 가능하다.',tk:'Nothing is impossible.',tko:'불가능한 건 없어요.'},
-{r:'히브리서 13:8',t:'감사',en:'Jesus Christ is the same yesterday, today, and forever.',ko:'예수 그리스도는 어제나 오늘이나 영원히 같으시다.',tk:'You haven’t changed a bit!',tko:'하나도 안 변했네요!'}
+{r:'히브리서 13:8',t:'감사',en:'Jesus Christ is the same yesterday, today, and forever.',ko:'예수 그리스도는 어제나 오늘이나 영원히 같으시다.',tk:'You haven’t changed a bit!',tko:'하나도 안 변했네요!'},
+{r:'창세기 1:1',t:'감사',en:'In the beginning, God created the heavens and the earth.',ko:'태초에 하나님이 하늘과 땅을 창조하셨다.',tk:'Let’s start from the beginning.',tko:'처음부터 다시 시작해 봐요.'},
+{r:'창세기 28:15',t:'위로',en:'Behold, I am with you, and will keep you, wherever you go,',ko:'보라, 내가 너와 함께 있어 네가 어디로 가든지 너를 지키겠다.',tk:'Wherever you go, I’ll be thinking of you.',tko:'어디를 가든 당신을 생각할게요.'},
+{r:'시편 46:1',t:'위로',en:'God is our refuge and strength, a very present help in trouble.',ko:'하나님은 우리의 피난처요 힘이시니, 어려울 때 바로 곁에 계신 도움이시다.',tk:'You’re always there when I need help.',tko:'도움이 필요할 때 당신은 늘 곁에 있어요.'},
+{r:'시편 56:3',t:'용기',en:'When I am afraid, I will put my trust in you.',ko:'두려울 때 나는 주님을 의지하겠다.',tk:'I trust you.',tko:'당신을 믿어요.'},
+{r:'시편 90:12',t:'지혜',en:'So teach us to count our days, that we may gain a heart of wisdom.',ko:'우리의 날을 셀 줄 알게 하셔서 지혜로운 마음을 얻게 해 주소서.',tk:'Make every day count.',tko:'하루하루를 소중히 보내요.'},
+{r:'시편 119:105',t:'지혜',en:'Your word is a lamp to my feet, and a light for my path.',ko:'주의 말씀은 내 발의 등불이요 내 길의 빛이다.',tk:'Could you light the way for me?',tko:'길 좀 비춰 줄래요?'},
+{r:'시편 139:14',t:'감사',en:'I will give thanks to you, for I am fearfully and wonderfully made.',ko:'나를 놀랍고 신기하게 지으셨으니 주께 감사하겠다.',tk:'You did a wonderful job!',tko:'정말 멋지게 해냈어요!'},
+{r:'잠언 4:23',t:'지혜',en:'Keep your heart with all diligence, for out of it is the wellspring of life.',ko:'무엇보다 네 마음을 지켜라. 생명의 샘이 거기서 나온다.',tk:'Take good care of yourself.',tko:'몸 잘 챙기세요.'},
+{r:'잠언 10:12',t:'사랑',en:'Hatred stirs up strife, but love covers all wrongs.',ko:'미움은 다툼을 일으키지만 사랑은 모든 허물을 덮는다.',tk:'Let’s just forget about it.',tko:'우리 그냥 잊어버려요.'},
+{r:'잠언 11:25',t:'사랑',en:'He who waters shall be watered also himself.',ko:'남에게 물을 주는 사람은 자기도 물을 얻는다.',tk:'What goes around comes around.',tko:'뿌린 대로 거둬요.'},
+{r:'잠언 12:25',t:'위로',en:'Anxiety in a man’s heart weighs it down, but a kind word makes it glad.',ko:'근심은 마음을 무겁게 하지만 따뜻한 말 한마디는 마음을 기쁘게 한다.',tk:'That really made my day.',tko:'그 말 덕분에 하루가 즐거워졌어요.'},
+{r:'잠언 15:1',t:'지혜',en:'A gentle answer turns away wrath, but a harsh word stirs up anger.',ko:'부드러운 대답은 화를 가라앉히고 거친 말은 화를 돋운다.',tk:'Let’s calm down and talk.',tko:'우리 진정하고 이야기해요.'},
+{r:'잠언 15:13',t:'지혜',en:'A glad heart makes a cheerful face;',ko:'마음이 즐거우면 얼굴이 밝아진다.',tk:'You look happy today!',tko:'오늘 기분 좋아 보여요!'},
+{r:'잠언 16:24',t:'사랑',en:'Pleasant words are a honeycomb, sweet to the soul, and health to the bones.',ko:'좋은 말은 꿀송이 같아서 마음에 달고 몸에 힘이 된다.',tk:'That’s so sweet of you.',tko:'정말 다정하시네요.'},
+{r:'잠언 17:17',t:'사랑',en:'A friend loves at all times; and a brother is born for adversity.',ko:'친구는 언제나 사랑하고, 형제는 어려울 때를 위해 태어난다.',tk:'A friend in need is a friend indeed.',tko:'어려울 때 친구가 진짜 친구예요.'},
+{r:'잠언 27:17',t:'사랑',en:'Iron sharpens iron;',ko:'쇠는 쇠로 날카로워진다(친구가 서로를 더 낫게 만든다).',tk:'We make each other better.',tko:'우리는 서로를 더 좋은 사람으로 만들어요.'},
+{r:'전도서 4:9',t:'사랑',en:'Two are better than one, because they have a good reward for their labor.',ko:'둘이 하나보다 낫다. 함께 수고하면 좋은 열매를 얻기 때문이다.',tk:'Two heads are better than one.',tko:'혼자보다 둘이 머리를 맞대는 게 나아요.'},
+{r:'이사야 40:8',t:'위로',en:'The grass withers, the flower fades; but the word of our God stands forever.',ko:'풀은 마르고 꽃은 시드나 우리 하나님의 말씀은 영원히 서 있다.',tk:'Some things never change.',tko:'어떤 건 절대 안 변해요.'},
+{r:'마태복음 4:19',t:'용기',en:'Come after me, and I will make you fishers for men.',ko:'나를 따라오라. 내가 너희를 사람을 낚는 어부가 되게 하겠다.',tk:'Follow me. I’ll show you the way.',tko:'저를 따라오세요. 길을 알려 드릴게요.'},
+{r:'마태복음 5:3',t:'위로',en:'Blessed are the poor in spirit, for theirs is the Kingdom of Heaven.',ko:'마음이 가난한 사람은 복이 있다. 하늘나라가 그들의 것이다.',tk:'You’re so humble.',tko:'정말 겸손하시네요.'},
+{r:'마태복음 5:4',t:'위로',en:'Blessed are those who mourn, for they shall be comforted.',ko:'슬퍼하는 사람은 복이 있다. 위로를 받을 것이다.',tk:'I’m so sorry for your loss.',tko:'삼가 위로를 드려요.'},
+{r:'마태복음 5:5',t:'사랑',en:'Blessed are the gentle, for they shall inherit the earth.',ko:'온유한 사람은 복이 있다. 땅을 물려받을 것이다.',tk:'She’s so gentle with kids.',tko:'그분은 아이들에게 정말 다정해요.'},
+{r:'마태복음 5:7',t:'사랑',en:'Blessed are the merciful, for they shall obtain mercy.',ko:'자비로운 사람은 복이 있다. 자비를 받을 것이다.',tk:'Go easy on him.',tko:'그 사람한테 너무 심하게 하지 마요.'},
+{r:'마태복음 5:8',t:'사랑',en:'Blessed are the pure in heart, for they shall see God.',ko:'마음이 깨끗한 사람은 복이 있다. 하나님을 볼 것이다.',tk:'He has a good heart.',tko:'그는 마음씨가 좋아요.'},
+{r:'마태복음 5:16',t:'용기',en:'Even so, let your light shine before men, that they may see your good works and glorify your Father who is in heaven.',ko:'이처럼 너희 빛을 사람들 앞에 비추어, 너희 선한 행동을 보고 하늘 아버지께 영광을 돌리게 하라.',tk:'Let your light shine!',tko:'당신의 빛을 마음껏 비추세요! (재능을 펼치세요)'},
+{r:'마태복음 5:44',t:'사랑',en:'But I tell you, love your enemies, bless those who curse you, do good to those who hate you,',ko:'원수를 사랑하고, 너희를 저주하는 사람을 축복하고, 너희를 미워하는 사람에게 잘해 주라.',tk:'Let’s pray for each other.',tko:'우리 서로를 위해 기도해요.'},
+{r:'마태복음 6:9',t:'감사',en:'Our Father in heaven, may your name be kept holy.',ko:'하늘에 계신 우리 아버지, 이름이 거룩히 여김을 받으소서.',tk:'Let’s pray before we eat.',tko:'먹기 전에 기도해요.'},
+{r:'마태복음 6:10',t:'감사',en:'Let your Kingdom come. Let your will be done, as in heaven, so on earth.',ko:'나라가 임하시며, 뜻이 하늘에서처럼 땅에서도 이루어지소서.',tk:'Let’s see what happens.',tko:'어떻게 되는지 지켜봐요.'},
+{r:'마태복음 6:11',t:'감사',en:'Give us today our daily bread.',ko:'오늘 우리에게 일용할 양식을 주소서.',tk:'What’s for dinner?',tko:'저녁 메뉴가 뭐예요?'},
+{r:'마태복음 6:12',t:'사랑',en:'Forgive us our debts, as we also forgive our debtors.',ko:'우리가 우리에게 잘못한 사람을 용서한 것처럼 우리 잘못도 용서해 주소서.',tk:'I forgive you.',tko:'용서할게요.'},
+{r:'마태복음 6:21',t:'지혜',en:'For where your treasure is, there your heart will be also.',ko:'네 보물이 있는 곳에 네 마음도 있다.',tk:'Home is where the heart is.',tko:'마음이 있는 곳이 집이에요.'},
+{r:'마태복음 6:33',t:'지혜',en:'But seek first God’s Kingdom and his righteousness; and all these things will be given to you as well.',ko:'먼저 하나님의 나라와 의를 구하라. 그러면 이 모든 것을 더해 주실 것이다.',tk:'First things first.',tko:'중요한 것부터 먼저 해요.'},
+{r:'마태복음 7:1',t:'지혜',en:'Don’t judge, so that you won’t be judged.',ko:'남을 판단하지 마라. 그래야 너희도 판단받지 않는다.',tk:'Don’t judge a book by its cover.',tko:'겉모습만 보고 판단하지 마세요.'},
+{r:'마태복음 14:27',t:'용기',en:'Cheer up! It is I! Don’t be afraid.',ko:'안심하라! 나다! 두려워하지 마라.',tk:'Cheer up! It’s me!',tko:'기운 내요! 나예요!'},
+{r:'마태복음 18:20',t:'사랑',en:'For where two or three are gathered together in my name, there I am in the middle of them.',ko:'두세 사람이 내 이름으로 모인 곳에 나도 그들 가운데 있다.',tk:'Let’s get together sometime.',tko:'언제 한번 모여요.'},
+{r:'마가복음 5:36',t:'용기',en:'Don’t be afraid, only believe.',ko:'두려워하지 말고 믿기만 하라.',tk:'Just believe in yourself.',tko:'그냥 자신을 믿어요.'},
+{r:'누가복음 1:37',t:'용기',en:'For nothing spoken by God is impossible.',ko:'하나님의 말씀은 하나도 이루어지지 않는 것이 없다.',tk:'Anything is possible.',tko:'무엇이든 가능해요.'},
+{r:'요한복음 1:5',t:'용기',en:'The light shines in the darkness, and the darkness hasn’t overcome it.',ko:'빛이 어둠 속에 비치되 어둠이 빛을 이기지 못했다.',tk:'There’s light at the end of the tunnel.',tko:'터널 끝에 빛이 있어요. (곧 좋아질 거예요)'},
+{r:'요한복음 10:11',t:'사랑',en:'I am the good shepherd. The good shepherd lays down his life for the sheep.',ko:'나는 선한 목자다. 선한 목자는 양을 위해 목숨을 버린다.',tk:'I’ll take care of you.',tko:'내가 당신을 돌봐 줄게요.'},
+{r:'요한복음 11:35',t:'위로',en:'Jesus wept.',ko:'예수께서 눈물을 흘리셨다.',tk:'It’s okay to cry.',tko:'울어도 괜찮아요.'},
+{r:'요한복음 13:34',t:'사랑',en:'A new commandment I give to you, that you love one another. Just as I have loved you, you also love one another.',ko:'새 계명을 준다. 서로 사랑하라. 내가 너희를 사랑한 것처럼 너희도 서로 사랑하라.',tk:'Be nice to each other.',tko:'서로 잘 대해 주세요.'},
+{r:'요한복음 14:1',t:'위로',en:'Don’t let your heart be troubled. Believe in God. Believe also in me.',ko:'마음에 근심하지 마라. 하나님을 믿고 또 나를 믿으라.',tk:'Believe me.',tko:'내 말 믿어요.'},
+{r:'요한복음 14:6',t:'지혜',en:'I am the way, the truth, and the life.',ko:'나는 길이요 진리요 생명이다.',tk:'This is the way to go.',tko:'이게 맞는 방법이에요.'},
+{r:'요한복음 15:13',t:'사랑',en:'Greater love has no one than this, that someone lay down his life for his friends.',ko:'친구를 위해 목숨을 내놓는 것보다 더 큰 사랑은 없다.',tk:'You’re a true friend.',tko:'당신은 진짜 친구예요.'},
+{r:'요한복음 16:33',t:'용기',en:'In the world you have oppression; but cheer up! I have overcome the world.',ko:'세상에서는 고난을 겪겠지만 용기를 내라! 내가 세상을 이겼다.',tk:'Hang in there!',tko:'조금만 더 버텨요!'},
+{r:'사도행전 20:35',t:'사랑',en:'It is more blessed to give than to receive.',ko:'주는 것이 받는 것보다 더 복이 있다.',tk:'It’s on me.',tko:'이건 제가 낼게요.'},
+{r:'로마서 8:31',t:'용기',en:'If God is for us, who can be against us?',ko:'하나님이 우리 편이시면 누가 우리를 대적하겠는가?',tk:'I’m on your side.',tko:'나는 당신 편이에요.'},
+{r:'로마서 12:12',t:'위로',en:'rejoicing in hope; enduring in troubles; continuing steadfastly in prayer;',ko:'소망 중에 기뻐하고, 어려움 중에 참고, 기도에 힘쓰라.',tk:'Keep your hopes up.',tko:'희망을 잃지 마세요.'},
+{r:'로마서 12:15',t:'사랑',en:'Rejoice with those who rejoice. Weep with those who weep.',ko:'기뻐하는 사람과 함께 기뻐하고, 우는 사람과 함께 울라.',tk:'I’m so happy for you!',tko:'당신 일이라 정말 기뻐요!'},
+{r:'로마서 12:21',t:'용기',en:'Don’t be overcome by evil, but overcome evil with good.',ko:'악에게 지지 말고 선으로 악을 이기라.',tk:'Kill them with kindness.',tko:'친절로 이겨 내요.'},
+{r:'고린도전서 13:7',t:'사랑',en:'Bears all things, believes all things, hopes all things, endures all things.',ko:'사랑은 모든 것을 참고, 믿고, 바라고, 견딘다.',tk:'I’ll always believe in you.',tko:'나는 늘 당신을 믿어요.'},
+{r:'고린도전서 13:8',t:'사랑',en:'Love never fails.',ko:'사랑은 결코 없어지지 않는다.',tk:'True love never dies.',tko:'진짜 사랑은 변하지 않아요.'},
+{r:'고린도전서 13:13',t:'사랑',en:'But now faith, hope, and love remain—these three. The greatest of these is love.',ko:'믿음, 소망, 사랑, 이 세 가지는 남는다. 그중에 가장 큰 것은 사랑이다.',tk:'Love is all you need.',tko:'사랑이면 충분해요.'},
+{r:'고린도전서 16:14',t:'사랑',en:'Let all that you do be done in love.',ko:'모든 일을 사랑으로 하라.',tk:'I did it with love.',tko:'정성을 다해 했어요.'},
+{r:'고린도후서 5:7',t:'용기',en:'for we walk by faith, not by sight.',ko:'우리는 눈에 보이는 것이 아니라 믿음으로 걷는다.',tk:'Seeing is believing.',tko:'직접 봐야 믿을 수 있죠.'},
+{r:'고린도후서 9:7',t:'감사',en:'for God loves a cheerful giver.',ko:'하나님은 기쁜 마음으로 주는 사람을 사랑하신다.',tk:'Thanks for the gift!',tko:'선물 고마워요!'},
+{r:'갈라디아서 6:2',t:'사랑',en:'Bear one another’s burdens, and so fulfill the law of Christ.',ko:'서로의 짐을 져 주라. 그렇게 그리스도의 법을 이루라.',tk:'Let me help you carry that.',tko:'그거 드는 거 도와줄게요.'},
+{r:'갈라디아서 6:9',t:'용기',en:'Let us not be weary in doing good, for we will reap in due season, if we don’t give up.',ko:'선을 행하다가 지치지 말자. 포기하지 않으면 때가 되어 거둘 것이다.',tk:'Don’t give up!',tko:'포기하지 마세요!'},
+{r:'에베소서 4:26',t:'지혜',en:'Don’t let the sun go down on your wrath,',ko:'해가 지도록 화를 품지 마라.',tk:'Let’s make up before bed.',tko:'자기 전에 화해해요.'},
+{r:'에베소서 6:10',t:'용기',en:'Finally, be strong in the Lord, and in the strength of his might.',ko:'마지막으로, 주 안에서 그분의 큰 힘으로 강해져라.',tk:'Stay strong.',tko:'힘내요.'},
+{r:'빌립보서 4:4',t:'감사',en:'Rejoice in the Lord always! Again I will say, “Rejoice!”',ko:'주 안에서 항상 기뻐하라! 다시 말하니 기뻐하라!',tk:'Let’s have some fun!',tko:'우리 신나게 놀아요!'},
+{r:'빌립보서 4:6',t:'위로',en:'In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.',ko:'아무것도 염려하지 말고, 모든 일에 기도와 간구로 감사하며 너희 구할 것을 하나님께 아뢰라.',tk:'There’s nothing to worry about.',tko:'걱정할 거 하나도 없어요.'},
+{r:'골로새서 3:2',t:'지혜',en:'Set your mind on the things that are above, not on the things that are on the earth.',ko:'땅의 것이 아니라 위의 것을 생각하라.',tk:'Keep your chin up.',tko:'고개 들고 힘내요.'},
+{r:'골로새서 3:23',t:'지혜',en:'And whatever you do, work heartily, as for the Lord, and not for men,',ko:'무슨 일을 하든 사람에게 하듯 하지 말고 주께 하듯 마음을 다해 하라.',tk:'Just do your best.',tko:'그냥 최선을 다해요.'},
+{r:'데살로니가전서 5:11',t:'사랑',en:'Therefore exhort one another, and build each other up, even as you also do.',ko:'그러므로 지금 하는 것처럼 서로 격려하고 서로 세워 주라.',tk:'You’re doing great!',tko:'잘하고 있어요!'},
+{r:'디모데후서 1:7',t:'용기',en:'For God didn’t give us a spirit of fear, but of power, love, and self-control.',ko:'하나님은 두려워하는 마음이 아니라 능력과 사랑과 절제의 마음을 주셨다.',tk:'Don’t be scared. You’ve got this.',tko:'겁내지 마요. 할 수 있어요.'},
+{r:'히브리서 10:24',t:'사랑',en:'Let us consider how to provoke one another to love and good works,',ko:'서로 돌아보아 사랑과 선한 일을 하도록 격려하자.',tk:'Let’s cheer each other on.',tko:'서로 응원해요.'},
+{r:'히브리서 11:1',t:'용기',en:'Now faith is assurance of things hoped for, proof of things not seen.',ko:'믿음은 바라는 것들의 확신이요 보이지 않는 것들의 증거다.',tk:'I have a good feeling about this.',tko:'이번엔 느낌이 좋아요.'},
+{r:'히브리서 13:5',t:'위로',en:'I will in no way leave you, neither will I in any way forsake you.',ko:'내가 결코 너를 떠나지 않고 버리지 않겠다.',tk:'I’ll never leave you.',tko:'절대 떠나지 않을게요.'},
+{r:'야고보서 1:22',t:'지혜',en:'But be doers of the word, and not only hearers, deluding your own selves.',ko:'말씀을 듣기만 하여 자신을 속이지 말고 말씀을 행하는 사람이 되라.',tk:'Actions speak louder than words.',tko:'말보다 행동이에요.'},
+{r:'야고보서 4:8',t:'감사',en:'Draw near to God, and he will draw near to you.',ko:'하나님을 가까이하라. 그러면 그가 너희를 가까이하실 것이다.',tk:'Come closer.',tko:'더 가까이 오세요.'},
+{r:'베드로전서 4:8',t:'사랑',en:'And above all things be earnest in your love among yourselves, for love covers a multitude of sins.',ko:'무엇보다도 서로 뜨겁게 사랑하라. 사랑은 많은 허물을 덮는다.',tk:'Nobody’s perfect.',tko:'완벽한 사람은 없어요.'},
+{r:'요한일서 4:8',t:'사랑',en:'He who doesn’t love doesn’t know God, for God is love.',ko:'사랑하지 않는 사람은 하나님을 알지 못한다. 하나님은 사랑이시기 때문이다.',tk:'It’s all about love.',tko:'결국 다 사랑이에요.'},
+{r:'요한일서 4:18',t:'용기',en:'There is no fear in love; but perfect love casts out fear,',ko:'사랑에는 두려움이 없다. 온전한 사랑은 두려움을 내쫓는다.',tk:'There’s nothing to be afraid of.',tko:'두려워할 거 없어요.'},
+{r:'요한일서 4:19',t:'사랑',en:'We love him, because he first loved us.',ko:'그가 먼저 우리를 사랑하셨기에 우리가 사랑한다.',tk:'I love you too.',tko:'나도 사랑해요.'},
+{r:'요한계시록 3:20',t:'사랑',en:'Behold, I stand at the door and knock.',ko:'보라, 내가 문 밖에 서서 두드린다.',tk:'Knock, knock! Can I come in?',tko:'똑똑! 들어가도 돼요?'}
 ];
 const TAGS=['내 수준','전체','위로','용기','사랑','감사','지혜','외운 것 빼고'];
 const LV=['','초급','중급','고급'];
@@ -154,7 +234,23 @@ const D=[
 {n:'교회에서 처음 만남',l:[['A','Hi, I don’t think we’ve met. I’m David.','처음 뵙는 것 같네요. 저는 데이비드예요.'],['B','Nice to meet you, David. I’m Sumin.','반가워요, 데이비드. 저는 수민이에요.'],['A','Is this your first time here?','여기 처음 오셨어요?'],['B','No, I’ve been coming here for a while.','아니요, 꽤 오래 다녔어요.'],['A','Oh, really? How do you like it?','아, 그래요? 어떠세요?'],['B','I love it. Everyone is so kind.','정말 좋아요. 다들 친절하세요.']]},
 {n:'기도 부탁 · 위로',l:[['A','You look a little down. Is everything okay?','좀 기운 없어 보여요. 괜찮아요?'],['B','Not really. I’ve had a tough week.','별로요. 이번 주가 힘들었어요.'],['A','I’m sorry to hear that. Do you want to talk about it?','안됐네요. 이야기하고 싶어요?'],['B','Maybe later. Could you pray for me?','나중에요. 저를 위해 기도해 줄래요?'],['A','Of course. I’m here for you.','물론이죠. 제가 곁에 있을게요.'],['B','Thanks. That means a lot.','고마워요. 큰 힘이 돼요.']]},
 {n:'카페 주문',l:[['A','Hi, what can I get for you?','안녕하세요, 뭐 드릴까요?'],['B','Can I get an iced Americano, please?','아이스 아메리카노 하나 주시겠어요?'],['A','Sure. For here or to go?','네. 드시고 가세요, 가져가세요?'],['B','To go, please.','가져갈게요.'],['A','Anything else?','다른 건요?'],['B','No, that’s it. Thanks.','아니요, 그거면 돼요. 고마워요.']]},
-{n:'주말 이야기',l:[['A','How was your weekend?','주말 어땠어요?'],['B','Pretty good. I went to church and had lunch with friends.','꽤 좋았어요. 교회 갔다가 친구들이랑 점심 먹었어요.'],['A','Sounds nice. Where did you go?','좋네요. 어디 갔어요?'],['B','A little Italian place near my house. You should try it.','집 근처 작은 이탈리아 식당이요. 꼭 가 보세요.'],['A','I’d love to. What do you recommend?','가 보고 싶네요. 뭐 추천해요?'],['B','The pasta. It’s really good.','파스타요. 정말 맛있어요.']]}
+{n:'주말 이야기',l:[['A','How was your weekend?','주말 어땠어요?'],['B','Pretty good. I went to church and had lunch with friends.','꽤 좋았어요. 교회 갔다가 친구들이랑 점심 먹었어요.'],['A','Sounds nice. Where did you go?','좋네요. 어디 갔어요?'],['B','A little Italian place near my house. You should try it.','집 근처 작은 이탈리아 식당이요. 꼭 가 보세요.'],['A','I’d love to. What do you recommend?','가 보고 싶네요. 뭐 추천해요?'],['B','The pasta. It’s really good.','파스타요. 정말 맛있어요.']]},
+{n:'식당 주문',l:[['A','Are you ready to order?','주문하시겠어요?'],['B','Yes. I’ll have the chicken salad, please.','네. 치킨 샐러드 주세요.'],['A','Anything to drink?','음료는요?'],['B','Just water, please.','그냥 물 주세요.'],['A','Sure. It’ll be out in a few minutes.','네. 몇 분이면 나와요.'],['B','Thank you.','고맙습니다.']]},
+{n:'길 묻기',l:[['B','Excuse me. How do I get to the subway station?','실례지만, 지하철역에 어떻게 가요?'],['A','Go straight and turn left at the corner.','쭉 가다가 모퉁이에서 왼쪽으로 도세요.'],['B','Is it far from here?','여기서 멀어요?'],['A','No, it’s about a five-minute walk.','아니요, 걸어서 5분쯤이에요.'],['B','Great. Thanks a lot.','좋아요. 정말 고마워요.'],['A','No problem. Have a good day.','천만에요. 좋은 하루 보내세요.']]},
+{n:'전화 약속',l:[['A','Hello?','여보세요?'],['B','Hi, it’s Sumin. Is this a good time?','안녕, 수민이야. 지금 통화 괜찮아?'],['A','Sure. What’s up?','그럼. 무슨 일이야?'],['B','Are you free this Saturday?','이번 토요일에 시간 있어?'],['A','I think so. Why?','그럴 것 같아. 왜?'],['B','Let’s have lunch together.','같이 점심 먹자.']]},
+{n:'병원',l:[['A','What seems to be the problem?','어디가 불편하세요?'],['B','I have a headache and a sore throat.','머리가 아프고 목이 아파요.'],['A','How long have you had it?','언제부터 그랬어요?'],['B','Since yesterday morning.','어제 아침부터요.'],['A','Get some rest and drink lots of water.','푹 쉬시고 물을 많이 드세요.'],['B','Okay. Thank you, doctor.','네. 고맙습니다, 선생님.']]},
+{n:'옷 가게',l:[['A','Can I help you find anything?','찾으시는 거 있으세요?'],['B','I’m just looking, thanks.','그냥 둘러보는 중이에요, 고마워요.'],['A','Let me know if you need anything.','필요한 거 있으면 말씀하세요.'],['B','Actually, do you have this in a smaller size?','저기, 이거 더 작은 사이즈 있어요?'],['A','Let me check. Here you go.','확인해 볼게요. 여기 있어요.'],['B','Perfect. I’ll take it.','딱 좋아요. 이걸로 할게요.']]},
+{n:'성경 공부 초대',l:[['A','We have a Bible study on Wednesday night.','수요일 밤에 성경 공부 모임이 있어요.'],['B','Oh, really? What time does it start?','아, 그래요? 몇 시에 시작해요?'],['A','At seven thirty. Would you like to come?','7시 반이요. 오실래요?'],['B','I’d love to. Should I bring anything?','좋아요. 뭐 가져갈까요?'],['A','Just bring your Bible.','성경책만 가져오세요.'],['B','Okay. See you then!','알겠어요. 그때 봐요!']]},
+{n:'고마움 전하기',l:[['A','Thank you so much for your help yesterday.','어제 도와줘서 정말 고마워요.'],['B','Oh, it was nothing.','아, 별거 아니었어요.'],['A','No, really. I couldn’t have done it without you.','아니에요, 정말로요. 당신 아니었으면 못 했어요.'],['B','I’m glad I could help.','도움이 됐다니 기뻐요.'],['A','Let me buy you a coffee sometime.','언제 커피 한잔 살게요.'],['B','Sounds great!','좋아요!']]},
+{n:'늦어서 사과하기',l:[['B','I’m sorry I’m late.','늦어서 미안해요.'],['A','That’s okay. What happened?','괜찮아요. 무슨 일 있었어요?'],['B','The traffic was terrible.','길이 엄청 막혔어요.'],['A','Don’t worry about it. We just started.','걱정 마요. 우리도 방금 시작했어요.'],['B','Thanks for waiting.','기다려 줘서 고마워요.'],['A','No problem.','괜찮아요.']]},
+{n:'날씨 이야기',l:[['A','It’s freezing today!','오늘 엄청 춥네요!'],['B','I know. I should have worn a thicker coat.','그러게요. 더 두꺼운 코트를 입을 걸 그랬어요.'],['A','They say it’ll snow tomorrow.','내일 눈 온대요.'],['B','Really? I love snow.','정말요? 저 눈 좋아해요.'],['A','Me too, but not the traffic.','저도요, 근데 길 막히는 건 싫어요.'],['B','Ha ha, tell me about it.','하하, 그러니까요.']]},
+{n:'취미',l:[['A','What do you do in your free time?','시간 날 때 뭐 해요?'],['B','I like hiking and reading.','등산이랑 책 읽기를 좋아해요.'],['A','Nice! Where do you usually go hiking?','좋네요! 보통 어디로 등산 가요?'],['B','There’s a small mountain near my house.','집 근처에 작은 산이 있어요.'],['A','Can I join you next time?','다음에 같이 가도 돼요?'],['B','Of course!','물론이죠!']]},
+{n:'가족 소개',l:[['A','Do you have any brothers or sisters?','형제나 자매가 있어요?'],['B','Yes, I have an older sister.','네, 언니(누나)가 한 명 있어요.'],['A','What does she do?','무슨 일 하세요?'],['B','She’s a nurse in Seoul.','서울에서 간호사로 일해요.'],['A','Are you two close?','두 분 친해요?'],['B','Very close. We talk every day.','아주 친해요. 매일 통화해요.']]},
+{n:'축하하기',l:[['A','Guess what? I got the job!','있잖아요, 저 취직했어요!'],['B','Wow, congratulations!','와, 축하해요!'],['A','Thanks. I’m so excited.','고마워요. 너무 신나요.'],['B','You deserve it. You worked so hard.','그럴 만해요. 정말 열심히 했잖아요.'],['A','Thank you for praying for me.','기도해 줘서 고마워요.'],['B','Let’s celebrate this weekend!','이번 주말에 축하해요!']]},
+{n:'호텔 체크인',l:[['A','Welcome. Do you have a reservation?','어서 오세요. 예약하셨어요?'],['B','Yes, under the name Kim.','네, 김으로 예약했어요.'],['A','Great. Here’s your key. You’re in room 512.','좋습니다. 여기 열쇠요. 512호예요.'],['B','What time is breakfast?','아침은 몇 시예요?'],['A','From seven to ten.','7시부터 10시까지요.'],['B','Thank you.','고맙습니다.']]},
+{n:'공항 입국 심사',l:[['A','Can I see your passport, please?','여권 좀 보여 주시겠어요?'],['B','Here you go.','여기 있어요.'],['A','What’s the purpose of your visit?','방문 목적이 뭐예요?'],['B','I’m here on vacation.','여행 왔어요.'],['A','How long will you stay?','얼마나 머무세요?'],['B','About two weeks.','2주 정도요.']]},
+{n:'도움 부탁하기',l:[['B','Excuse me, could you help me with something?','실례지만, 좀 도와주실 수 있어요?'],['A','Sure. What do you need?','그럼요. 뭐가 필요하세요?'],['B','I can’t open this app.','이 앱이 안 열려요.'],['A','Let me take a look. Try turning it off and on again.','제가 볼게요. 껐다가 다시 켜 보세요.'],['B','Oh, it works now!','아, 이제 돼요!'],['A','Great!','잘됐네요!']]},
+{n:'헤어질 때',l:[['A','It was so nice talking with you.','이야기 나눠서 정말 즐거웠어요.'],['B','Same here. Let’s keep in touch.','저도요. 계속 연락해요.'],['A','Sure. I’ll text you.','그럼요. 문자할게요.'],['B','Take care!','잘 지내요!'],['A','You too. See you soon!','당신도요. 곧 봐요!'],['B','Bye!','안녕!']]}
 ];
 const P=[
 {n:'R / L',tip:'L은 혀끝을 윗니 뒤 잇몸에 꼭 붙였다 떼요. R은 혀끝이 어디에도 닿지 않게 뒤로 살짝 말고, 입술을 조금 오므려요. R 앞에 작은 "우"를 넣는다고 생각하면 쉬워요.',v:'You are the light of the world.',w:[['light','right'],['lead','read'],['lock','rock'],['play','pray'],['glass','grass'],['long','wrong']]},
@@ -162,7 +258,11 @@ const P=[
 {n:'V / B',tip:'V는 F처럼 윗니를 아랫입술에 대고 목을 울려요. B는 두 입술을 붙였다 떼요. love, very, live의 V를 "ㅂ"로 읽지 마세요.',v:'Love is patient and is kind.',w:[['very','berry'],['vest','best'],['vote','boat'],['van','ban'],['curve','curb']]},
 {n:'TH',tip:'혀끝을 윗니와 아랫니 사이로 살짝 내밀고 바람을 내보내요. thank를 "땡큐", think를 "씽크"로 읽지 마세요.',v:'In everything give thanks.',w:[['think','sink'],['thank','tank'],['three','tree'],['faith','face'],['mouth','mouse'],['thin','sin']]},
 {n:'짧은 i / 긴 ee',tip:'짧은 i는 힘을 빼고 "이"와 "에" 사이로 짧게. 긴 ee는 입꼬리를 옆으로 당기고 길게 "이—". live와 leave가 달라져요.',v:'Peace I leave with you.',w:[['live','leave'],['sit','seat'],['fill','feel'],['ship','sheep'],['hit','heat']]},
-{n:'a(æ) / e',tip:'æ는 "애"보다 입을 아래로 크게 벌려요. e는 입을 덜 벌린 "에". bad와 bed가 달라져요.',v:'Ask, and it will be given you.',w:[['bad','bed'],['man','men'],['sad','said'],['pan','pen'],['had','head']]}
+{n:'a(æ) / e',tip:'æ는 "애"보다 입을 아래로 크게 벌려요. e는 입을 덜 벌린 "에". bad와 bed가 달라져요.',v:'Ask, and it will be given you.',w:[['bad','bed'],['man','men'],['sad','said'],['pan','pen'],['had','head']]},
+{n:'S / SH',tip:'S는 혀끝을 윗니 뒤에 가까이 대고 "스" 하고 바람을 내요. SH는 입술을 앞으로 둥글게 내밀고 "쉬" 소리를 내요. see를 "쉬"로 읽으면 she가 돼요.',v:'Seek, and you will find.',w:[['see','she'],['sip','ship'],['seat','sheet'],['sort','short'],['save','shave'],['so','show']]},
+{n:'walk / work',tip:'walk의 모음은 입을 세로로 크게 벌린 "아"에 가까워요(L은 소리 안 나요). work는 혀를 뒤로 말고 입을 조금만 벌린 "어r"예요.',v:'For we walk by faith, not by sight.',w:[['walk','work'],['born','burn'],['ward','word'],['short','shirt'],['form','firm']]},
+{n:'Z / S',tip:'Z는 S처럼 혀끝 바람을 내면서 목을 울려요(벌이 "즈—" 하는 소리). "ㅈ"로 읽지 마세요. 단어 끝의 S도 앞이 모음이면 Z 소리가 나요(is, his).',v:'Jesus Christ is the same yesterday, today, and forever.',w:[['zip','sip'],['zoo','Sue'],['prize','price'],['eyes','ice'],['raise','race']]},
+{n:'끝소리 D / T',tip:'단어 끝 D는 앞 모음을 조금 길게, T는 짧게 딱 끊어요. bed는 "베—드", bet은 "벳". 끝에 "으"를 크게 붙이지 마세요.',v:'God said, “Let there be light,” and there was light.',w:[['bed','bet'],['had','hat'],['ride','right'],['need','neat'],['card','cart']]}
 ];
 const LINK=[['Ask, and it will be','애스캔딧윌비'],['Love is patient','러비즈 페이션트'],['light of the world','라잇오브더 월드 → 라이러더월드'],['Come to me','컴투미 → 컴트미'],['want to → wanna','워너'],['going to → gonna','거너'],['Let me see','레미 씨'],['Check it out','체키라웃'],['What are you doing?','와러유 두잉?'],['a lot of','어라러브']];
 
@@ -186,7 +286,7 @@ let tab=!NICK?'login':S.level?'today':'lvl',tag=S.level?'내 수준':'전체',vi
 function mark(){if(!S.days.includes(today)){S.days.push(today);save()}}
 function streak(){let n=0,d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
 function stats(){const t=Object.values(S.reps).reduce((a,b)=>a+b,0);
- document.getElementById('stats').innerHTML=`<div><b>${esc(NICK)} 님</b><button class="mini" data-logout style="color:#ffd84d;padding:0;min-height:24px">별명 바꾸기</button></div><div><b>${S.level?LV[S.level]:'?'}</b>내 수준</div><div><b>${streak()}일</b>연속</div><div><b>${S.done.length}/${V.length}</b>입에 붙은 말씀</div><div><b>${t}번</b>따라 말하기</div>`}
+ document.getElementById('stats').innerHTML=`<div><b>${esc(NICK)} 님</b><button class="mini" data-logout style="color:#ffd84d;padding:0;min-height:24px">별명 바꾸기</button></div><div><b>${S.level?LV[S.level]:'?'}</b>내 수준</div><div><b>Day ${S.grad?100:cday()}</b>100일 코스</div><div><b>${studyDays()}일</b>학습일</div><div><b>${streak()}일</b>연속</div>`}
 
 const synth=window.speechSynthesis;let voice=null;
 // 목소리 점수: 자연스러운(Natural/Online) 음성 > 구글 > 애플 > 옛 윈도우 음성
@@ -293,14 +393,31 @@ function vLvl(){if(!lt)newTest();
 // 오늘의 15분 코스: 날짜에 따라 내용이 바뀌고, 내 수준의 말씀만 나와요
 const DAY=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const STEPS=[['귀 풀기',3,'헷갈리는 소리를 듣고 골라요. 틀려도 괜찮아요. 두 단어를 번갈아 들으며 입 모양 설명대로 따라 해 보세요.'],['말씀 섀도잉',5,'구절마다 덩어리로 끊어 듣고 바로 따라 말한 뒤, 전체를 3번 따라 말해요. 목소리 높낮이와 강세까지 흉내 내세요.'],['일상 회화',2,'말씀에서 나온 회화 표현을 듣고 따라 한 다음, 내 상황에 맞는 문장을 하나 만들어 소리 내어 말해요.'],['대화 연습',4,'상대 대사를 듣고, 내(B) 대사는 한국어만 보고 먼저 영어로 말해요. 그다음 흐린 글자를 눌러 확인해요.'],['어제 복습',1,'어제 연습한 말씀을 듣지 말고 먼저 기억해서 말해 본 뒤, 들어서 확인해요.']];
-function course(){const lv=S.level||2,L=V.filter(v=>lvOf(v)<=lv),k=lv===3?3:2;return{vs:[...Array(k)].map((_,j)=>L[(DAY*k+j)%L.length]),prev:L[((DAY-1)*k)%L.length],d:DAY%D.length,p:DAY%P.length}}
+// 100일 코스: 짧은 말씀부터 긴 말씀 순서로 하루 1구절. 날짜가 아니라 '내가 끝낸 날 수'로 진도가 나가요
+const wc=v=>v.en.split(/\s+/).length;
+const VC=[...V].sort((a,b)=>wc(a)-wc(b)).slice(0,100);
+const cday=()=>Math.min(100,S.cday||((S.cdays||[]).length+1));
+const studyDays=()=>(S.cdays||[]).length;
+function course(){const i=cday()-1;return{day:i+1,vs:[VC[i]],prev:i>0?VC[i-1]:VC[0],first:i===0,d:i%D.length,p:i%P.length}}
+function progBar(){const n=S.grad?100:cday()-1;return `<div class="prog"><div class="row" style="justify-content:space-between"><strong style="font-size:20px">Day ${S.grad?100:cday()} <span style="color:var(--mute);font-weight:500">/ 100</span></strong><span>학습 <b>${studyDays()}</b>일 · 연속 <b>${streak()}</b>일</span></div><div class="pbar" role="img" aria-label="100일 중 ${n}일 완료"><i style="width:${n}%"></i></div></div>`}
+// 100일 완주 빵빠레: 짧은 팡파르 소리 + 색종이
+function party(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),T=A.currentTime;
+ [[523,0,.16],[523,.18,.16],[523,.36,.16],[659,.54,.45],[587,1.05,.16],[659,1.23,.16],[784,1.41,1]].forEach(([f,t,d])=>{const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,T+t);g.gain.linearRampToValueAtTime(.25,T+t+.02);g.gain.exponentialRampToValueAtTime(.001,T+t+d);o.connect(g);g.connect(A.destination);o.start(T+t);o.stop(T+t+d+.05)})}catch(e){}
+ const cv=document.createElement('canvas');cv.className='confetti';document.body.appendChild(cv);const x=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight;
+ const cols=['#ffd84d','#2c49d6','#ff5c8a','#1e8a4c','#ffffff','#8ea2ff'];
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<160;i++){const r=Math.random()*7+5;x.save();x.translate(Math.random()*W,Math.random()*H);x.rotate(Math.random()*6);x.fillStyle=cols[i%6];x.fillRect(-r/2,-r/4,r,r/2);x.restore()}setTimeout(()=>cv.remove(),3500);return}
+ const bits=[...Array(200)].map((_,i)=>({x:i%2?W*.15:W*.85,y:H*.9,vx:(i%2?1:-1)*(Math.random()*9+3),vy:-Math.random()*18-10,r:Math.random()*7+5,c:cols[Math.random()*6|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+ let t=0;(function f(){x.clearRect(0,0,W,H);bits.forEach(p=>{p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<300)requestAnimationFrame(f);else cv.remove()})()}
 function cState(){if(!S.course||S.course.date!==today)S.course={date:today,step:0,done:false};return S.course}
 let stepStart=Date.now();
 function vToday(){
  if(!S.level)return `<article class="card"><p class="verse">먼저 내 수준을 알아봐요</p><p>2분짜리 수준 진단을 하면, 그 수준에 맞는 말씀으로 매일 15분 코스가 만들어져요.</p><button class="btn" data-t2="lvl">수준 진단 하러 가기</button></article>`;
  const c=course(),C=cState();if(pi!==c.p){pi=c.p;ear=null}if(di!==c.d){di=c.d;showMe=false;S._open=[]}
  const pills=`<div class="bar">${STEPS.map((s,i)=>`<button class="chip ${i===C.step&&!C.done?'on':''}" data-cstep="${i}">${i<C.step||C.done?'✓ ':''}${i+1}. ${s[0]} ${s[1]}분</button>`).join('')}${speedBar()}</div>`;
- if(C.done)return pills+`<article class="card"><p class="verse">오늘의 15분 완료!</p><p>${streak()}일째 이어서 공부하고 있어요. 내일은 새 말씀과 새 대화가 기다리고 있어요.</p><p class="note">더 하고 싶으면 '말씀 따라 말하기'나 '발음 귀 훈련' 탭에서 자유롭게 연습하세요.</p><button class="btn ghost" data-cstep="0">오늘 코스 처음부터 다시</button></article>`;
+ if(C.done&&S.grad)return progBar()+`<article class="card grad"><p class="verse">100일 완주를 축하해요!</p><p>${esc(NICK)} 님, 100개의 말씀을 소리 내어 따라 말하며 끝까지 왔어요. 모두 ${studyDays()}일 동안 공부했어요.</p>
+  <div class="row"><button class="btn yel" data-party>빵빠레 다시 보기</button><button class="btn ghost" data-restart>Day 1부터 다시 시작</button></div><p class="note">다시 시작해도 지금까지의 학습일과 기록은 그대로 남아요.</p></article>`;
+ if(C.done)return progBar()+`<article class="card"><p class="verse">Day ${C.day||cday()-1} 완료!</p><p>학습 ${studyDays()}일째예요. 다음에는 <strong>Day ${cday()}</strong>의 새 말씀과 새 대화가 기다리고 있어요.</p>
+  <div class="row"><button class="btn ghost" data-nextday>Day ${cday()} 바로 이어서 하기</button></div><p class="note">더 하고 싶으면 '말씀 따라 말하기'나 '발음 귀 훈련' 탭에서 자유롭게 연습하세요.</p></article>`;
  const s=STEPS[C.step];let body='';
  if(C.step===0)body=earCard();
  else if(C.step===1)body=c.vs.map((v,i)=>{const n=S.reps[v.r]||0;return `<article class="card" style="margin-bottom:14px"><div class="ref"><span>${v.r}</span><span>${LV[lvOf(v)]}</span></div><p class="verse en" lang="en" style="font-size:clamp(21px,4vw,28px)">${esc(v.en)}</p><p class="ko">${esc(v.ko)}</p>
@@ -309,8 +426,8 @@ function vToday(){
  else if(C.step===2)body=`<article class="card">${c.vs.map((v,i)=>`<div class="item"><div><div class="en" lang="en" style="font-weight:700;font-size:20px">${esc(v.tk)}</div><div class="ko" style="margin:0">${esc(v.tko)}</div><small class="note">← ${v.r}</small>${micRes(v.tk)}</div><div class="row" style="flex:none"><button class="btn ghost" data-ctk="${i}">${I_SPK}듣기</button>${micBtn(v.tk)}</div></div>`).join('')}
   <div class="tip">이렇게 해 보세요: 위 표현 하나를 골라 내 이야기로 바꿔 말해요. 예) "You can do this!" → "I can do this. I can speak English!"</div></article>`;
  else if(C.step===3)body=dlgCard();
- else body=`<article class="card"><p class="note" style="margin-top:0">한국어 뜻만 보고 먼저 영어로 말해 보세요.</p><p style="font-size:19px;font-weight:700">${esc(c.prev.ko)}</p><p class="en ${showMe?'':'hid'}" lang="en" style="font-size:22px;font-weight:700" data-rev role="button" tabindex="0">${esc(c.prev.en)}</p><div class="row"><button class="btn" data-cprev>${I_SPK}듣고 확인</button>${micBtn(c.prev.en)}<button class="btn ghost" data-rev>${showMe?'가리기':'정답 보기'}</button></div>${micRes(c.prev.en)}</article>`;
- return pills+`<div class="row" style="justify-content:space-between;margin-bottom:10px"><strong style="font-size:20px">${C.step+1}단계 · ${s[0]}</strong><strong id="clock" style="color:var(--acc)"></strong></div><p class="note" style="margin:0 0 14px">${s[2]}</p>`+body+
+ else body=`<article class="card"><p class="note" style="margin-top:0">${c.first?'첫날이라 오늘 배운 말씀으로 복습해요. ':''}한국어 뜻만 보고 먼저 영어로 말해 보세요.</p><p style="font-size:19px;font-weight:700">${esc(c.prev.ko)}</p><p class="en ${showMe?'':'hid'}" lang="en" style="font-size:22px;font-weight:700" data-rev role="button" tabindex="0">${esc(c.prev.en)}</p><div class="row"><button class="btn" data-cprev>${I_SPK}듣고 확인</button>${micBtn(c.prev.en)}<button class="btn ghost" data-rev>${showMe?'가리기':'정답 보기'}</button></div>${micRes(c.prev.en)}</article>`;
+ return progBar()+pills+`<div class="row" style="justify-content:space-between;margin-bottom:10px"><strong style="font-size:20px">${C.step+1}단계 · ${s[0]}</strong><strong id="clock" style="color:var(--acc)"></strong></div><p class="note" style="margin:0 0 14px">${s[2]}</p>`+body+
  `<div class="nav2"><button class="btn ghost" data-cgo="-1" ${C.step?'':'disabled'}>이전 단계</button><button class="btn yel" data-cgo="1">${C.step===STEPS.length-1?'오늘 코스 끝내기':'다음 단계'}</button></div>`}
 function tick(){const el=document.getElementById('clock');if(!el||!S.course||S.course.done)return;const sec=STEPS[S.course.step][1]*60-Math.floor((Date.now()-stepStart)/1000);
  el.textContent=sec>0?`남은 시간 ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:'시간 끝! 다음 단계로 가요';}
@@ -341,7 +458,11 @@ app.addEventListener('click',e=>{const b=e.target.closest('button,[data-open],[d
  else if(d.vtest!==undefined)say('Hi, nice to meet you. How’s it going?')
  else if(d.t2){tab=d.t2;render()}
  else if(d.cstep!==undefined){const C=cState();C.step=+d.cstep;C.done=false;stepStart=Date.now();showMe=false;save();render()}
- else if(d.cgo){const C=cState();C.step+=+d.cgo;stepStart=Date.now();showMe=false;if(C.step>=STEPS.length){C.step=STEPS.length-1;C.done=true;mark();S.cdays=S.cdays||[];if(!S.cdays.includes(today))S.cdays.push(today);save();report('15분 코스 완료')}save();render();window.scrollTo(0,0)}
+ else if(d.cgo){const C=cState();C.step+=+d.cgo;stepStart=Date.now();showMe=false;let fin=false;if(C.step>=STEPS.length){C.step=STEPS.length-1;C.done=true;C.day=cday();mark();S.cdays=S.cdays||[];if(!S.cdays.includes(today))S.cdays.push(today);
+  if(C.day>=100){fin=true;S.grad=S.grad||today}else S.cday=C.day+1;save();report('15분 코스 완료','Day '+C.day+(fin?' · 100일 완주!':''))}save();render();window.scrollTo(0,0);if(fin)party()}
+ else if(d.nextday!==undefined){S.course={date:today,step:0,done:false};stepStart=Date.now();showMe=false;save();render();window.scrollTo(0,0)}
+ else if(d.party!==undefined)party()
+ else if(d.restart!==undefined){S.grad=null;S.cday=1;S.rounds=(S.rounds||0)+1;S.course={date:today,step:0,done:false};stepStart=Date.now();save();render()}
  else if(d.cs)say(course().vs[+d.cs].en)
  else if(d.crep){const v=course().vs[+d.crep];S.reps[v.r]=(S.reps[v.r]||0)+1;mark();save();render()}
  else if(d.ctk)say(course().vs[+d.ctk].tk)

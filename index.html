@@ -37,6 +37,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1424;--band:#141d4a;--card:#1a2140;--ink:#eef0fa;--mute:#a6acc8;--line:#2b3460;--acc:#8ea2ff;--ok:#5fd394;--bad:#ff8a80;--chunk:#232b52;--meBub:#26306a;--tip:#2d2a14;--mres:#20284d;--accInk:#0f1424}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0f1424;--band:#141d4a;--card:#1a2140;--ink:#eef0fa;--mute:#a6acc8;--line:#2b3460;--acc:#8ea2ff;--ok:#5fd394;--bad:#ff8a80;--chunk:#232b52;--meBub:#26306a;--tip:#2d2a14;--mres:#20284d;--accInk:#0f1424}
 *{box-sizing:border-box;min-width:0}
+html,body{overscroll-behavior-y:contain}/* 안드로이드에서 화면을 아래로 끌면 새로고침되던 것 막기 (2026-12-01) */
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 .en{font-family:Figtree,system-ui,sans-serif}
 header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 0}
@@ -92,7 +93,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
 input,textarea{width:100%;font:16px "Noto Sans KR";padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.item{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.item{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.item>div:first-child{flex:1 1 240px}
 .empty{color:var(--mute);padding:20px 0}
 button:disabled{opacity:.4;cursor:default}
 nav[hidden]{display:none}
@@ -295,6 +297,13 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbxWxYyKhZRBXWLvybgvFVnC
 function report(ev,info){if(!SHEET_URL||!NICK)return;
  const body=JSON.stringify({nick:NICK,ev,info:info||'',streak:streak(),level:LV[S.level]||'-',courses:(S.cdays||[]).length,reps:Object.values(S.reps).reduce((a,b)=>a+b,0),checks:S.checks||0,lastScore:S.lastScore==null?'':S.lastScore,done:S.done.length});
  try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).catch(()=>{})}catch(e){}}
+// 문제 찾기용: 오류가 나면 어떤 휴대폰·브라우저에서 무슨 오류였는지 관리 시트 '활동'에 남겨요 (2026-12-01)
+const brw=()=>{const u=navigator.userAgent,a=/Android/i.test(u)?'안':/iPhone|iPad/i.test(u)?'iOS':'PC',m=u.match(/SamsungBrowser\/(\d+)/)||u.match(/(?:Chrome|CriOS)\/(\d+)/)||u.match(/Version\/(\d+)/);
+ return a+(/SamsungBrowser/.test(u)?'삼성':/KAKAOTALK/i.test(u)?'카톡':/; wv\)/.test(u)?'앱속':/CriOS|Chrome/.test(u)?'크롬':'사파리')+(m?m[1]:'')};
+const errSeen=new Set();
+function logErr(msg){msg=String(msg||'?').slice(0,60);if(errSeen.has(msg)||errSeen.size>=3)return;errSeen.add(msg);report('오류',brw()+' '+msg)}
+window.addEventListener('error',e=>logErr((e.message||'error')+' @'+(e.lineno||'')));
+window.addEventListener('unhandledrejection',e=>{const r=e.reason;logErr('P '+(r&&(r.message||r.code)||r))});
 const today=new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tab=!NICK?'login':S.level?'today':'lvl',tag=S.level?'내 수준':'전체',vi=0,slow=S.level===1,di=0,showMe=false,pi=0,ear=null,dShowAll=false;
@@ -418,7 +427,7 @@ function course(){const i=cday()-1;return{day:i+1,vs:[VC[i]],prev:i>0?VC[i-1]:VC
 function progBar(){const n=S.grad?100:cday()-1;return `<div class="prog"><div class="row" style="justify-content:space-between"><strong style="font-size:20px">Day ${S.grad?100:cday()} <span style="color:var(--mute);font-weight:500">/ 100</span></strong><span>학습 <b>${studyDays()}</b>일 · 연속 <b>${streak()}</b>일</span></div><div class="pbar" role="img" aria-label="100일 중 ${n}일 완료"><i style="width:${n}%"></i></div></div>`}
 // 100일 완주 빵빠레: 짧은 팡파르 소리 + 색종이
 function party(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),T=A.currentTime;
- [[523,0,.16],[523,.18,.16],[523,.36,.16],[659,.54,.45],[587,1.05,.16],[659,1.23,.16],[784,1.41,1]].forEach(([f,t,d])=>{const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,T+t);g.gain.linearRampToValueAtTime(.25,T+t+.02);g.gain.exponentialRampToValueAtTime(.001,T+t+d);o.connect(g);g.connect(A.destination);o.start(T+t);o.stop(T+t+d+.05)})}catch(e){}
+ [[523,0,.16],[523,.18,.16],[523,.36,.16],[659,.54,.45],[587,1.05,.16],[659,1.23,.16],[784,1.41,1]].forEach(([f,t,d])=>{const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,T+t);g.gain.linearRampToValueAtTime(.25,T+t+.02);g.gain.exponentialRampToValueAtTime(.001,T+t+d);o.connect(g);g.connect(A.destination);o.start(T+t);o.stop(T+t+d+.05)});setTimeout(()=>{try{A.close()}catch(_){}},3500)}catch(e){}
  const cv=document.createElement('canvas');cv.className='confetti';document.body.appendChild(cv);const x=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight;
  const cols=['#ffd84d','#2c49d6','#ff5c8a','#1e8a4c','#ffffff','#8ea2ff'];
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<160;i++){const r=Math.random()*7+5;x.save();x.translate(Math.random()*W,Math.random()*H);x.rotate(Math.random()*6);x.fillStyle=cols[i%6];x.fillRect(-r/2,-r/4,r,r/2);x.restore()}setTimeout(()=>cv.remove(),3500);return}
@@ -464,7 +473,12 @@ document.getElementById('stats').addEventListener('click',e=>{if(e.target.closes
 
 function render(){MT=[];const nav=document.getElementById('tabs');nav.hidden=!NICK;
  if(!NICK){app.innerHTML=vLogin();document.getElementById('stats').innerHTML='';return}
- document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===tab));app.innerHTML=voiceBar()+({lvl:vLvl,today:vToday,verse:vVerse,dlg:vDlg,pron:vPron,mine:vMine})[tab]()+'<p id="toast" class="note" role="status" aria-live="polite"></p>';stats();tick()}
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===tab));app.innerHTML=voiceBar()+({lvl:vLvl,today:vToday,verse:vVerse,dlg:vDlg,pron:vPron,mine:vMine})[tab]()+'<p id="toast" class="note" role="status" aria-live="polite"></p>';stats();tick();keepPos()}
+// 휴대폰이 페이지를 다시 불러와도(메모리 부족·앱 전환 등) 하던 화면으로 돌아오게, 지금 위치를 기억해요 (2026-12-01)
+function keepPos(){if(NICK)LS.set('wordEng.pos:'+NICK,JSON.stringify({tab,vi,di,pi,tag,stepStart,day:today,t:Date.now()}))}
+function restorePos(){if(!NICK)return;let p=null;try{p=JSON.parse(LS.get('wordEng.pos:'+NICK))}catch(e){}if(!p||p.day!==today||Date.now()-p.t>6*36e5)return;
+ if(['today','verse','dlg','pron','mine'].includes(p.tab)&&(S.level||p.tab==='mine'))tab=p.tab;if(typeof p.vi==='number')vi=p.vi;if(typeof p.di==='number'&&D[p.di])di=p.di;if(typeof p.pi==='number'&&P[p.pi])pi=p.pi;if(p.tag&&(TAGS.includes(p.tag)))tag=p.tag;if(p.stepStart)stepStart=p.stepStart;
+ if(Date.now()-p.t<3*6e4)report('다시 열림',brw()+' '+p.tab)}
 document.getElementById('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;try{synth&&synth.cancel()}catch(_){}try{ctts&&ctts.stop()}catch(_){}if(mic)stopMic();render()};
 
 app.addEventListener('click',e=>{const b=e.target.closest('button,[data-open],[data-rev],[data-w]');if(!b)return;const d=b.dataset,L=list(),v=L[vi];
@@ -519,6 +533,7 @@ app.addEventListener('change',e=>{if(e.target.id==='cvs'){const k=e.target.value
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.dataset.open!==undefined||e.target.dataset.w!==undefined||e.target.dataset.rev!==undefined))e.target.click()});
 app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='lf'){login(document.getElementById('nick').value);return}const en=document.getElementById('fe').value.trim(),ko=document.getElementById('fk').value.trim();if(!en)return;S.mine.unshift({en,ko});save();render()});
 document.addEventListener('keydown',e=>{if(tab!=='verse'||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'){vi++;render()}if(e.key==='ArrowLeft'){vi--;render()}});
+try{restorePos()}catch(e){}
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice;setTimeout(pickVoice,800)}
 render();
 // 웹사이트용 마이크: 브라우저의 음성 인식(Edge·크롬)을 앱의 발음 체크에 연결

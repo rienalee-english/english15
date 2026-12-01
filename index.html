@@ -95,6 +95,9 @@ label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
 input,textarea{width:100%;font:16px "Noto Sans KR";padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .item{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
 .item>div:first-child{flex:1 1 240px}
+.talkitem{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.item{display:block}.item>.row{margin-top:8px}.talk>.row{display:block}.talk>.row>.row{margin-top:8px}}
+.ver{text-align:center;font-size:13px;color:var(--mute);margin-top:30px}
 .empty{color:var(--mute);padding:20px 0}
 button:disabled{opacity:.4;cursor:default}
 nav[hidden]{display:none}
@@ -293,6 +296,7 @@ function loadS(){let s=blank();try{const x=JSON.parse(LS.get('wordEng1:'+NICK));
 let S=NICK?loadS():blank();
 const save=()=>{if(NICK)LS.set('wordEng1:'+NICK,JSON.stringify(S))};
 // 관리자 구글 시트로 공부 기록 보내기 (주소가 비어 있으면 아무것도 보내지 않아요)
+const VER='<p class="ver">버전 12월 2일-1</p>';
 const SHEET_URL='https://script.google.com/macros/s/AKfycbxWxYyKhZRBXWLvybgvFVnCFL4QsaugQuWPJd8WuDf-HHP1FkOXHjcJGxBdcwQJTexrmA/exec';
 function report(ev,info){if(!SHEET_URL||!NICK)return;
  const body=JSON.stringify({nick:NICK,ev,info:info||'',streak:streak(),level:LV[S.level]||'-',courses:(S.cdays||[]).length,reps:Object.values(S.reps).reduce((a,b)=>a+b,0),checks:S.checks||0,lastScore:S.lastScore==null?'':S.lastScore,done:S.done.length});
@@ -448,7 +452,7 @@ function vToday(){
  else if(C.step===1)body=c.vs.map((v,i)=>{const n=S.reps[v.r]||0;return `<article class="card" style="margin-bottom:14px"><div class="ref"><span>${v.r}</span><span>${LV[lvOf(v)]}</span></div><p class="verse en" lang="en" style="font-size:clamp(21px,4vw,28px)">${esc(v.en)}</p><p class="ko">${esc(v.ko)}</p>
   <div class="chunks">${v.en.split(/(?<=[,.;!?”])\s+/).map(ch=>`<button class="en" lang="en" data-ch>${esc(ch)}</button>`).join('')}</div>
   <div class="row"><button class="btn" data-cs="${i}">${I_SPK}전체 듣기</button>${micBtn(v.en)}<button class="btn yel" data-crep="${i}">따라 말했어요</button><span class="dots">${[0,1,2].map(j=>`<i class="${j<n?'f':''}"></i>`).join('')} ${n}번</span></div>${micRes(v.en)}</article>`}).join('')+micNote();
- else if(C.step===2)body=`<article class="card">${c.vs.map((v,i)=>`<div class="item"><div><div class="en" lang="en" style="font-weight:700;font-size:20px">${esc(v.tk)}</div><div class="ko" style="margin:0">${esc(v.tko)}</div><small class="note">← ${v.r}</small>${micRes(v.tk)}</div><div class="row" style="flex:none"><button class="btn ghost" data-ctk="${i}">${I_SPK}듣기</button>${micBtn(v.tk)}</div></div>`).join('')}
+ else if(C.step===2)body=`<article class="card">${c.vs.map((v,i)=>`<div class="talkitem"><div class="en" lang="en" style="font-weight:700;font-size:20px">${esc(v.tk)}</div><div class="ko" style="margin:0">${esc(v.tko)}</div><small class="note">← ${v.r}</small><div class="row" style="margin-top:10px"><button class="btn ghost" data-ctk="${i}">${I_SPK}듣기</button>${micBtn(v.tk)}</div>${micRes(v.tk)}</div>`).join('')}
   <div class="tip">이렇게 해 보세요: 위 표현 하나를 골라 내 이야기로 바꿔 말해요. 예) "You can do this!" → "I can do this. I can speak English!"</div></article>`;
  else if(C.step===3)body=dlgCard();
  else body=`<article class="card"><p class="note" style="margin-top:0">${c.first?'첫날이라 오늘 배운 말씀으로 복습해요. ':''}한국어 뜻만 보고 먼저 영어로 말해 보세요.</p><p style="font-size:19px;font-weight:700">${esc(c.prev.ko)}</p><p class="en ${showMe?'':'hid'}" lang="en" style="font-size:22px;font-weight:700" data-rev role="button" tabindex="0">${esc(c.prev.en)}</p><div class="row"><button class="btn" data-cprev>${I_SPK}듣고 확인</button>${micBtn(c.prev.en)}<button class="btn ghost" data-rev>${showMe?'가리기':'정답 보기'}</button></div>${micRes(c.prev.en)}</article>`;
@@ -472,8 +476,8 @@ function logout(){if(mic)stopMic();try{synth&&synth.cancel()}catch(_){}NICK='';L
 document.getElementById('stats').addEventListener('click',e=>{if(e.target.closest('[data-logout]'))logout()});
 
 function render(){MT=[];const nav=document.getElementById('tabs');nav.hidden=!NICK;
- if(!NICK){app.innerHTML=vLogin();document.getElementById('stats').innerHTML='';return}
- document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===tab));app.innerHTML=voiceBar()+({lvl:vLvl,today:vToday,verse:vVerse,dlg:vDlg,pron:vPron,mine:vMine})[tab]()+'<p id="toast" class="note" role="status" aria-live="polite"></p>';stats();tick();keepPos()}
+ if(!NICK){app.innerHTML=vLogin()+VER;document.getElementById('stats').innerHTML='';return}
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===tab));app.innerHTML=voiceBar()+({lvl:vLvl,today:vToday,verse:vVerse,dlg:vDlg,pron:vPron,mine:vMine})[tab]()+'<p id="toast" class="note" role="status" aria-live="polite"></p>'+VER;stats();tick();keepPos()}
 // 휴대폰이 페이지를 다시 불러와도(메모리 부족·앱 전환 등) 하던 화면으로 돌아오게, 지금 위치를 기억해요 (2026-12-01)
 function keepPos(){if(NICK)LS.set('wordEng.pos:'+NICK,JSON.stringify({tab,vi,di,pi,tag,stepStart,day:today,t:Date.now()}))}
 function restorePos(){if(!NICK)return;let p=null;try{p=JSON.parse(LS.get('wordEng.pos:'+NICK))}catch(e){}if(!p||p.day!==today||Date.now()-p.t>6*36e5)return;

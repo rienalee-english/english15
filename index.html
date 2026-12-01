@@ -3,6 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// 카톡·라인 같은 앱 안 브라우저에서는 소리(읽어 주기)와 마이크가 막혀 있어서,
+// 링크를 누르면 자동으로 휴대폰 기본 브라우저(크롬·사파리)로 다시 열어 준다. (2026-12-01)
+(function(){
+  var ua = navigator.userAgent || '', url = location.href;
+  if (/[?&](inapp=stay|openExternalBrowser=1)/.test(url)) return;
+  var stay = url + (url.indexOf('?') < 0 ? '?' : '&') + 'inapp=stay';
+  if (/KAKAOTALK/i.test(ua)) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url); return; }
+  if (/\bLine\//.test(ua)) { location.href = url + (url.indexOf('?') < 0 ? '?' : '&') + 'openExternalBrowser=1'; return; }
+  if (/Android/i.test(ua) && /(NAVER|Instagram|FBAN|FBAV|DaumApps|; wv\))/i.test(ua)) {
+    location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(stay) + ';end';
+  }
+})();
+</script>
 <title>말씀으로 영어회화</title>
 <meta property="og:title" content="말씀으로 영어회화 · 하루 15분">
 <meta property="og:description" content="성경 구절로 배우는 미국식 발음과 생활 회화. 별명만 넣으면 바로 시작해요.">

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>말씀으로 영어회화</title>
+<meta property="og:title" content="말씀으로 영어회화 · 하루 15분">
+<meta property="og:description" content="성경 구절로 배우는 미국식 발음과 생활 회화. 별명만 넣으면 바로 시작해요.">
+<meta property="og:image" content="https://hdococokey-gif.github.io/english15/thumb.png">
+<meta property="og:url" content="https://hdococokey-gif.github.io/english15/">
+<meta property="og:type" content="website">
+<meta name="description" content="하루 15분, 성경 구절로 배우는 미국식 발음과 생활 회화">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 따뜻하고 차분한 개인 연습장, 매일 펼치는 작은 공책
+   IDEA: 말씀 카드 한 장을 소리 내어 따라 읽는 '낭독 카드'
+   PICTURE: 큰 영어 구절 카드 + 끊어 듣기 버튼 + 따라 말하기 점 3개
+   COLOUR and TYPE: 짙은 남청 바탕 띠, 흰 카드, 노란 형광펜 강조 / Figtree(영어) + Noto Sans KR(한국어)
+   LAYOUT: 위 띠(제목·기록) → 탭 → 한 열 카드, 600px 아래는 그대로 한 줄 */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#0f1424);--band:light-dark(#1b2a6b,#141d4a);--card:light-dark(#fff,#1a2140);--ink:light-dark(#141a33,#eef0fa);--mute:light-dark(#5a6283,#a6acc8);--line:light-dark(#dde2f0,#2b3460);--hi:#ffd84d;--hiInk:#2a2300;--acc:light-dark(#2c49d6,#8ea2ff);--ok:light-dark(#1e8a4c,#5fd394);--bad:light-dark(#c8342a,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.en{font-family:Figtree,system-ui,sans-serif}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 0}
+.top{max-width:860px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.1}
+h1 span{background:linear-gradient(transparent 58%,rgba(255,216,77,.55) 0)}
+.stats{display:flex;gap:18px;font-size:14px;color:#c9d0f2}
+.stats b{display:block;font:800 22px Figtree,sans-serif;color:#fff}
+nav{max-width:860px;margin:16px auto 0;display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;border:0;background:none;color:#c9d0f2;font:700 16px "Noto Sans KR";padding:12px 16px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:auto;padding:22px max(4vw,14px) 60px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 15px "Noto Sans KR";cursor:pointer;min-height:40px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.speed{margin-inline-start:auto;font-size:14px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px -18px rgba(20,30,80,.45)}
+.ref{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:10px}
+.verse{font:700 clamp(24px,4.6vw,36px)/1.25 Figtree,sans-serif;margin:12px 0 8px;text-wrap:balance}
+.ko{color:var(--mute);margin:0 0 16px}
+.chunks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.chunks button{border:0;background:light-dark(#f1f3fb,#232b52);color:var(--ink);border-radius:10px;padding:8px 12px;font:600 15px Figtree,sans-serif;cursor:pointer;text-align:start;min-height:40px}
+.chunks button.play{background:var(--hi);color:var(--hiInk)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:11px 18px;font:700 16px "Noto Sans KR";cursor:pointer;min-height:46px;background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.yel{background:var(--hi);color:var(--hiInk)}
+.btn svg{width:20px;height:20px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dots{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--acc)}
+.dots i.f{background:var(--acc)}
+.talk{margin-top:22px;border-top:1px dashed var(--line);padding-top:16px}
+.talk h3{margin:0 0 6px;font-size:15px;color:var(--acc)}
+.talk .en{font-size:21px;font-weight:700}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.dlg{display:grid;gap:10px;margin-top:14px}
+.ln{display:flex;gap:10px;align-items:flex-start}
+.ln.me{flex-direction:row-reverse}
+.bub{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;max-width:80%}
+.me .bub{background:light-dark(#e8ecff,#26306a);border-color:transparent}
+.who{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 13px "Noto Sans KR";background:var(--line)}
+.me .who{background:var(--hi);color:var(--hiInk)}
+.bub .en{font-weight:700;font-size:18px}
+.bub small{display:block;color:var(--mute)}
+.hid{filter:blur(6px);user-select:none}
+.mini{border:0;background:none;color:var(--acc);cursor:pointer;padding:4px;font:600 14px "Noto Sans KR";min-height:32px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.pair button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:20px 8px;font:800 clamp(24px,6vw,34px) Figtree,sans-serif;cursor:pointer}
+.pair button.r{border-color:var(--ok);color:var(--ok)}.pair button.w{border-color:var(--bad);color:var(--bad)}
+.tip{background:light-dark(#fff8d6,#2d2a14);border-radius:14px;padding:12px 16px;margin:12px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+input,textarea{width:100%;font:16px "Noto Sans KR";padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.item{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.empty{color:var(--mute);padding:20px 0}
+button:disabled{opacity:.4;cursor:default}
+nav[hidden]{display:none}
+.btn.rec{background:var(--bad);color:#fff;border-color:var(--bad)}
+.mres{background:light-dark(#f4f6fc,#20284d);border-radius:14px;padding:12px 16px;margin-top:12px}
+.g{color:var(--ok)}.r{color:var(--bad);text-decoration:underline wavy;text-underline-offset:4px;cursor:pointer}
+.vbox{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:14px}
+select{font:16px "Noto Sans KR";padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;max-width:100%}
+@media(max-width:600px){.stats{gap:12px}.speed{margin-inline-start:0}.bub{max-width:88%}}
+@media(prefers-reduced-motion:no-preference){.card{animation:up .25s ease}@keyframes up{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>말씀으로 <span>영어회화</span></h1>
+    <div class="stats" id="stats"></div>
+  </div>
+  <nav role="tablist" id="tabs">
+    <button role="tab" data-t="lvl" aria-selected="false">수준 진단</button>
+    <button role="tab" data-t="today" aria-selected="false">오늘의 15분</button>
+    <button role="tab" data-t="verse" aria-selected="true">말씀 따라 말하기</button>
+    <button role="tab" data-t="dlg" aria-selected="false">대화 연습</button>
+    <button role="tab" data-t="pron" aria-selected="false">발음 귀 훈련</button>
+    <button role="tab" data-t="mine" aria-selected="false">내 문장</button>
+  </nav>
+</header>
+<main id="app"><p>불러오는 중…</p></main>
+<script>
+{
+const I_SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+// 영어 구절: World English Bible(WEB, 저작권 없음). 한국어는 이 앱용 쉬운 풀이.
+const V=[
+{r:'창세기 1:3',t:'용기',en:'God said, “Let there be light,” and there was light.',ko:'하나님이 "빛이 있으라" 하시니 빛이 있었다.',tk:'Let there be music!',tko:'음악 좀 틀어 볼까요! (Let there be ~ : ~가 있게 하자)'},
+{r:'마태복음 5:14',t:'사랑',en:'You are the light of the world.',ko:'너희는 세상의 빛이다.',tk:'You light up the room.',tko:'당신이 있으면 분위기가 밝아져요.'},
+{r:'마태복음 7:7',t:'지혜',en:'Ask, and it will be given you. Seek, and you will find.',ko:'구하라, 주실 것이다. 찾으라, 찾을 것이다.',tk:'It never hurts to ask.',tko:'물어봐서 손해 볼 건 없어요.'},
+{r:'빌립보서 4:13',t:'용기',en:'I can do all things through Christ, who strengthens me.',ko:'나에게 힘 주시는 그리스도 안에서 나는 모든 것을 할 수 있다.',tk:'You can do this!',tko:'당신은 할 수 있어요!'},
+{r:'고린도전서 13:4',t:'사랑',en:'Love is patient and is kind.',ko:'사랑은 오래 참고 친절하다.',tk:'Thanks for being so patient with me.',tko:'저를 기다려 주셔서 고마워요.'},
+{r:'요한복음 14:27',t:'위로',en:'Peace I leave with you. Don’t let your heart be troubled.',ko:'평안을 너희에게 남긴다. 마음에 근심하지 마라.',tk:'Don’t let it get to you.',tko:'그 일 너무 마음에 두지 마세요.'},
+{r:'마태복음 11:28',t:'위로',en:'Come to me, all you who labor and are heavily burdened, and I will give you rest.',ko:'수고하고 무거운 짐 진 사람들아, 내게 오라. 내가 쉬게 하리라.',tk:'You look tired. Get some rest.',tko:'피곤해 보여요. 좀 쉬세요.'},
+{r:'마태복음 6:34',t:'위로',en:'Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself.',ko:'내일 일을 걱정하지 마라. 내일 일은 내일이 걱정할 것이다.',tk:'Let’s cross that bridge when we come to it.',tko:'그 일은 그때 가서 생각해요.'},
+{r:'여호수아 1:9',t:'용기',en:'Be strong and courageous. Don’t be afraid.',ko:'강하고 담대하라. 두려워하지 마라.',tk:'Don’t worry. You’ll be fine.',tko:'걱정 마세요. 괜찮을 거예요.'},
+{r:'이사야 41:10',t:'위로',en:'Don’t you be afraid, for I am with you. I will strengthen you. Yes, I will help you.',ko:'두려워 마라, 내가 너와 함께한다. 너를 굳세게 하고 도와주겠다.',tk:'I’ve got your back.',tko:'내가 도와줄게요. (든든한 내 편)'},
+{r:'데살로니가전서 5:16-18',t:'감사',en:'Rejoice always. Pray without ceasing. In everything give thanks.',ko:'항상 기뻐하라. 쉬지 말고 기도하라. 범사에 감사하라.',tk:'Thanks for everything.',tko:'여러 가지로 정말 고마워요.'},
+{r:'잠언 17:22',t:'지혜',en:'A cheerful heart makes good medicine.',ko:'즐거운 마음은 좋은 약이다.',tk:'Laughter is the best medicine.',tko:'웃음이 최고의 약이에요.'},
+{r:'마태복음 5:9',t:'사랑',en:'Blessed are the peacemakers, for they shall be called children of God.',ko:'화평하게 하는 사람은 복이 있다. 하나님의 자녀라 불릴 것이다.',tk:'Let’s not fight about it.',tko:'우리 이걸로 싸우지 말아요.'},
+{r:'요한복음 15:12',t:'사랑',en:'This is my commandment, that you love one another, even as I have loved you.',ko:'내가 너희를 사랑한 것처럼 서로 사랑하라. 이것이 내 계명이다.',tk:'Let’s look out for each other.',tko:'우리 서로 챙겨 줘요.'},
+{r:'누가복음 6:31',t:'지혜',en:'As you would like people to do to you, do exactly so to them.',ko:'남에게 대접받고 싶은 대로 남을 대접하라.',tk:'Treat people the way you want to be treated.',tko:'대접받고 싶은 대로 남을 대하세요.'},
+{r:'시편 46:10',t:'위로',en:'Be still, and know that I am God.',ko:'잠잠히 있어 내가 하나님인 줄 알라.',tk:'Hold still for a second.',tko:'잠깐만 가만히 있어 봐요.'},
+{r:'로마서 8:28',t:'위로',en:'We know that all things work together for good for those who love God.',ko:'하나님을 사랑하는 사람에게는 모든 것이 합력하여 선을 이룬다.',tk:'Everything will work out.',tko:'다 잘될 거예요.'},
+{r:'전도서 3:1',t:'지혜',en:'For everything there is a season, and a time for every purpose under heaven.',ko:'모든 일에는 때가 있다.',tk:'There’s a time for everything.',tko:'다 때가 있어요.'},
+{r:'베드로전서 5:7',t:'위로',en:'Casting all your worries on him, because he cares for you.',ko:'걱정을 다 주께 맡기라. 그가 너희를 돌보신다.',tk:'I really care about you.',tko:'나는 당신을 정말 아껴요.'},
+{r:'마태복음 28:20',t:'위로',en:'Behold, I am with you always, even to the end of the age.',ko:'보라, 내가 세상 끝날까지 항상 너희와 함께 있다.',tk:'I’m here for you.',tko:'내가 곁에 있을게요.'},
+{r:'야고보서 1:19',t:'지혜',en:'Everyone must be quick to hear, slow to speak, and slow to anger.',ko:'듣기는 빨리, 말하기는 천천히, 화내기는 더디 하라.',tk:'I’m all ears.',tko:'잘 듣고 있어요. 말해 보세요.'},
+{r:'에베소서 4:32',t:'사랑',en:'And be kind to one another, tender hearted, forgiving each other.',ko:'서로 친절하고 불쌍히 여기며 서로 용서하라.',tk:'No hard feelings.',tko:'마음에 담아 두지 않을게요.'},
+{r:'마태복음 19:26',t:'용기',en:'With men this is impossible, but with God all things are possible.',ko:'사람으로는 할 수 없으나 하나님으로는 모든 것이 가능하다.',tk:'Nothing is impossible.',tko:'불가능한 건 없어요.'},
+{r:'히브리서 13:8',t:'감사',en:'Jesus Christ is the same yesterday, today, and forever.',ko:'예수 그리스도는 어제나 오늘이나 영원히 같으시다.',tk:'You haven’t changed a bit!',tko:'하나도 안 변했네요!'}
+];
+const TAGS=['내 수준','전체','위로','용기','사랑','감사','지혜','외운 것 빼고'];
+const LV=['','초급','중급','고급'];
+const lvOf=v=>{const n=v.en.split(/\s+/).length;return n<=7?1:n<=13?2:3};
+// 수준 진단: 듣고 뜻 고르기 6문제(쉬움→어려움) + 말하기 자기 점검 1문제
+const LQ=[
+['Thank you so much.',['정말 고마워요','정말 미안해요','많이 드세요','또 만나요']],
+['Where do you live?',['어디 살아요?','어디 가요?','언제 와요?','뭐 먹어요?']],
+['Could you say that again?',['다시 말해 줄래요?','다시 와 줄래요?','그거 사 줄래요?','같이 갈래요?']],
+['I’ve been coming here for a while.',['여기 꽤 오래 다녔어요','여기 처음 왔어요','잠깐 여기 들를게요','여기서 오래 기다렸어요']],
+['Don’t let your heart be troubled.',['마음에 근심하지 마라','마음을 활짝 열어라','마음이 몹시 아프다','마음을 굳게 정하라']],
+['Let’s cross that bridge when we come to it.',['그 일은 그때 가서 생각해요','저 다리를 같이 건너요','도착하면 전화해 줘요','같이 길을 찾아봐요']]
+];
+const SELF=['영어로 1분 동안 자기소개를 할 수 있나요?',['아직 어려워요','더듬더듬 할 수 있어요','편하게 할 수 있어요']];
+let lt=null;
+function newTest(){lt={i:0,score:0,ord:LQ.map(()=>[0,1,2,3].sort(()=>Math.random()-.5)),ans:null}}
+const D=[
+{n:'교회에서 처음 만남',l:[['A','Hi, I don’t think we’ve met. I’m David.','처음 뵙는 것 같네요. 저는 데이비드예요.'],['B','Nice to meet you, David. I’m Sumin.','반가워요, 데이비드. 저는 수민이에요.'],['A','Is this your first time here?','여기 처음 오셨어요?'],['B','No, I’ve been coming here for a while.','아니요, 꽤 오래 다녔어요.'],['A','Oh, really? How do you like it?','아, 그래요? 어떠세요?'],['B','I love it. Everyone is so kind.','정말 좋아요. 다들 친절하세요.']]},
+{n:'기도 부탁 · 위로',l:[['A','You look a little down. Is everything okay?','좀 기운 없어 보여요. 괜찮아요?'],['B','Not really. I’ve had a tough week.','별로요. 이번 주가 힘들었어요.'],['A','I’m sorry to hear that. Do you want to talk about it?','안됐네요. 이야기하고 싶어요?'],['B','Maybe later. Could you pray for me?','나중에요. 저를 위해 기도해 줄래요?'],['A','Of course. I’m here for you.','물론이죠. 제가 곁에 있을게요.'],['B','Thanks. That means a lot.','고마워요. 큰 힘이 돼요.']]},
+{n:'카페 주문',l:[['A','Hi, what can I get for you?','안녕하세요, 뭐 드릴까요?'],['B','Can I get an iced Americano, please?','아이스 아메리카노 하나 주시겠어요?'],['A','Sure. For here or to go?','네. 드시고 가세요, 가져가세요?'],['B','To go, please.','가져갈게요.'],['A','Anything else?','다른 건요?'],['B','No, that’s it. Thanks.','아니요, 그거면 돼요. 고마워요.']]},
+{n:'주말 이야기',l:[['A','How was your weekend?','주말 어땠어요?'],['B','Pretty good. I went to church and had lunch with friends.','꽤 좋았어요. 교회 갔다가 친구들이랑 점심 먹었어요.'],['A','Sounds nice. Where did you go?','좋네요. 어디 갔어요?'],['B','A little Italian place near my house. You should try it.','집 근처 작은 이탈리아 식당이요. 꼭 가 보세요.'],['A','I’d love to. What do you recommend?','가 보고 싶네요. 뭐 추천해요?'],['B','The pasta. It’s really good.','파스타요. 정말 맛있어요.']]}
+];
+const P=[
+{n:'R / L',tip:'L은 혀끝을 윗니 뒤 잇몸에 꼭 붙였다 떼요. R은 혀끝이 어디에도 닿지 않게 뒤로 살짝 말고, 입술을 조금 오므려요. R 앞에 작은 "우"를 넣는다고 생각하면 쉬워요.',v:'You are the light of the world.',w:[['light','right'],['lead','read'],['lock','rock'],['play','pray'],['glass','grass'],['long','wrong']]},
+{n:'F / P',tip:'F는 윗니를 아랫입술에 살짝 대고 바람만 "후" 내보내요. P는 두 입술을 붙였다가 터뜨려요. F를 "ㅍ"로 읽지 마세요.',v:'Don’t be afraid. (faith, forgive)',w:[['fan','pan'],['fork','pork'],['feel','peel'],['fast','past'],['coffee','copy'],['face','pace']]},
+{n:'V / B',tip:'V는 F처럼 윗니를 아랫입술에 대고 목을 울려요. B는 두 입술을 붙였다 떼요. love, very, live의 V를 "ㅂ"로 읽지 마세요.',v:'Love is patient and is kind.',w:[['very','berry'],['vest','best'],['vote','boat'],['van','ban'],['curve','curb']]},
+{n:'TH',tip:'혀끝을 윗니와 아랫니 사이로 살짝 내밀고 바람을 내보내요. thank를 "땡큐", think를 "씽크"로 읽지 마세요.',v:'In everything give thanks.',w:[['think','sink'],['thank','tank'],['three','tree'],['faith','face'],['mouth','mouse'],['thin','sin']]},
+{n:'짧은 i / 긴 ee',tip:'짧은 i는 힘을 빼고 "이"와 "에" 사이로 짧게. 긴 ee는 입꼬리를 옆으로 당기고 길게 "이—". live와 leave가 달라져요.',v:'Peace I leave with you.',w:[['live','leave'],['sit','seat'],['fill','feel'],['ship','sheep'],['hit','heat']]},
+{n:'a(æ) / e',tip:'æ는 "애"보다 입을 아래로 크게 벌려요. e는 입을 덜 벌린 "에". bad와 bed가 달라져요.',v:'Ask, and it will be given you.',w:[['bad','bed'],['man','men'],['sad','said'],['pan','pen'],['had','head']]}
+];
+const LINK=[['Ask, and it will be','애스캔딧윌비'],['Love is patient','러비즈 페이션트'],['light of the world','라잇오브더 월드 → 라이러더월드'],['Come to me','컴투미 → 컴트미'],['want to → wanna','워너'],['going to → gonna','거너'],['Let me see','레미 씨'],['Check it out','체키라웃'],['What are you doing?','와러유 두잉?'],['a lot of','어라러브']];
+
+// 별명 로그인: 비밀번호 없이, 별명마다 기록을 이 기기(브라우저)에 따로 저장
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let NICK=LS.get('wordEng.cur')||'';
+const users=()=>{try{return JSON.parse(LS.get('wordEng.users'))||[]}catch(e){return []}};
+const blank=()=>({done:[],reps:{},mine:[],days:[],ear:{}});
+function loadS(){let s=blank();try{const x=JSON.parse(LS.get('wordEng1:'+NICK));if(x)s=Object.assign(s,x)}catch(e){}return s}
+let S=NICK?loadS():blank();
+const save=()=>{if(NICK)LS.set('wordEng1:'+NICK,JSON.stringify(S))};
+const today=new Date().toISOString().slice(0,10);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tab=!NICK?'login':S.level?'today':'lvl',tag=S.level?'내 수준':'전체',vi=0,slow=S.level===1,di=0,showMe=false,pi=0,ear=null,dShowAll=false;
+
+function mark(){if(!S.days.includes(today)){S.days.push(today);save()}}
+function streak(){let n=0,d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+function stats(){const t=Object.values(S.reps).reduce((a,b)=>a+b,0);
+ document.getElementById('stats').innerHTML=`<div><b>${esc(NICK)} 님</b><button class="mini" data-logout style="color:#ffd84d;padding:0;min-height:24px">별명 바꾸기</button></div><div><b>${S.level?LV[S.level]:'?'}</b>내 수준</div><div><b>${streak()}일</b>연속</div><div><b>${S.done.length}/${V.length}</b>입에 붙은 말씀</div><div><b>${t}번</b>따라 말하기</div>`}
+
+const synth=window.speechSynthesis;let voice=null;
+// 목소리 점수: 자연스러운(Natural/Online) 음성 > 구글 > 애플 > 옛 윈도우 음성
+const vScore=v=>(/Natural/i.test(v.name)?100:0)+(/Online/i.test(v.name)?50:0)+(/Google/i.test(v.name)?40:0)+(/Samantha|Ava|Allison|Aria|Jenny|Guy|Emma|Andrew|Brian/i.test(v.name)?30:0)+(/en-US/i.test(v.lang)?10:/en-GB/i.test(v.lang)?5:0)-(/David|Zira|Mark|Hazel|George/i.test(v.name)?20:0);
+let voices=[];
+function pickVoice(){try{const all=synth.getVoices(),us=all.filter(v=>/en[-_]US/i.test(v.lang));voices=(us.length?us:all.filter(v=>/^en/i.test(v.lang))).sort((a,b)=>vScore(b)-vScore(a));voice=voices.find(v=>v.name===S.voice)||voices[0]||null;if(voices.length&&!document.querySelector('#vs option[value]'))render()}catch(e){}}
+const goodVoice=()=>voice&&vScore(voice)>=40;
+// Claude 목소리(tts)와 마이크 발음 체크(dictation): 선생님 계정에서만 켜지고, 아니면 예전 방식 그대로
+let ctts=null,dict=null,mic=null,MT=[];const MR={};
+const CV=[['buttery','Claude 목소리 1 (부드러움)'],['airy','Claude 목소리 2 (가벼움)'],['glassy','Claude 목소리 3 (맑음)'],['rounded','Claude 목소리 4 (둥긂)']];
+const useClaude=()=>ctts&&S.vmode!=='browser';
+const I_MIC='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>';
+const voiceBar=()=>{if(!ctts)return browserBar();const cv=useClaude()?(S.cvoice||'buttery'):'browser';
+ return `<div class="vbox"><label for="cvs" style="margin:0">목소리</label><select id="cvs">${CV.map(([k,n])=>`<option value="${k}" ${k===cv?'selected':''}>${n}</option>`).join('')}<option value="browser" ${cv==='browser'?'selected':''}>브라우저 목소리 (예전 방식)</option></select><button class="chip" data-vtest>들어 보기</button></div>`+(cv==='browser'?browserBar():'')};
+const browserBar=()=>{if(!synth)return '';const opts=voices.map(v=>`<option value="${esc(v.name)}" ${voice&&v.name===voice.name?'selected':''}>${esc(v.name.replace(/Microsoft |Online \(Natural\) - .*$/g,'').trim())}${vScore(v)>=100?' (자연스러움)':''}</option>`).join('');
+ return `<div class="vbox"><label for="vs" style="margin:0">목소리</label><select id="vs">${opts||'<option>불러오는 중…</option>'}</select><span class="note" style="margin:0">미국 영어 목소리만 보여요</span><button class="chip" data-vtest>들어 보기</button></div>${voices.length&&!goodVoice()?`<p class="tip" style="margin-top:0">지금 이 화면에는 기계 같은 옛날 목소리만 있어요. 이 링크를 <strong>Microsoft Edge</strong>(윈도우에 기본으로 있는 브라우저)에서 열면 원어민처럼 자연스러운 목소리(Aria, Jenny, Guy 등)를 고를 수 있어요. 크롬에서는 'Google US English'를 골라 보세요.</p>`:''}`};
+function say(txt,onend,el){
+ if(useClaude()){try{synth&&synth.cancel()}catch(_){}if(el)el.classList.add('play');
+  ctts.speak(txt.replace(/[“”]/g,'"').replace(/’/g,"'"),{language:'en',rate:slow?0.7:1,voice:S.cvoice||'buttery'}).then(()=>{el&&el.classList.remove('play');onend&&onend()}).catch(e=>{el&&el.classList.remove('play');const c=e&&e.code;
+  if(c==='not_granted'){ctts=null;render();say(txt,onend,el)}else if(c==='busy')toast('마이크로 듣는 중에는 읽어 줄 수 없어요. 먼저 마이크를 멈춰 주세요.');else if(c==='rate_limited')toast('잠시 뒤에 다시 눌러 주세요.')});return}
+ if(!synth){toast('이 브라우저는 소리 읽기를 지원하지 않아요. 크롬이나 엣지에서 열어 보세요.');return}
+ try{synth.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/[“”]/g,'"').replace(/’/g,"'"));u.lang='en-US';if(voice)u.voice=voice;u.rate=slow?0.65:0.95;
+ if(el){el.classList.add('play');u.onend=()=>{el.classList.remove('play');onend&&onend()}}else if(onend)u.onend=onend;synth.speak(u)}catch(e){toast('소리를 재생하지 못했어요.')}}
+// 발음 체크: 들린 단어와 원래 문장을 맞춰 보기 (LCS)
+const norm=w=>w.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9']/g,'');
+function grade(target,heard){const orig=target.split(/\s+/),tw=orig.map(norm),hw=heard.split(/\s+/).map(norm).filter(Boolean);
+ const n=tw.length,m=hw.length,T=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=tw[i]&&tw[i]===hw[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+ const ok=Array(n).fill(false);for(let i=0,j=0;i<n&&j<m;){if(tw[i]&&tw[i]===hw[j]){ok[i]=true;i++;j++}else if(T[i+1][j]>=T[i][j+1])i++;else j++}
+ const cnt=tw.filter(Boolean).length||1,score=Math.round(ok.filter(Boolean).length/cnt*100);return{orig,ok:ok.map((x,i)=>x||!tw[i]),heard,score}}
+function micBtn(t,small){if(!dict)return '';const n=MT.push(t)-1,on=mic&&mic.target===t;
+ return `<button class="${small?'mini':'btn '+(on?'rec':'ghost')}" data-mic="${n}">${small?'':I_MIC}${on?'다 읽었어요 (멈추기)':small?'발음 체크':'내 발음 체크'}</button>`}
+function micRes(t){if(mic&&mic.target===t)return `<p class="mres" id="live">${mic.stopping?'확인하는 중…':'듣는 중… 문장을 소리 내어 읽고, 다 읽으면 빨간 버튼을 누르세요.'} ${esc((mic.finals+' '+mic.partial).trim())}</p>`;
+ const r=MR[t];if(!r)return '';const msg=r.score>=90?'훌륭해요! 원어민이 잘 알아들어요.':r.score>=70?'좋아요. 빨간 단어만 눌러 듣고 다시 해 보세요.':'천천히, 한 단어씩 또박또박 다시 읽어 보세요.';
+ return `<div class="mres"><p class="en" lang="en" style="font-size:19px;font-weight:700;margin:0 0 6px">${r.orig.map((w,i)=>r.ok[i]?`<span class="g">${esc(w)}</span>`:`<span class="r" data-w="${esc(w.replace(/[^A-Za-z’']/g,''))}" role="button" tabindex="0" title="눌러서 듣기">${esc(w)}</span>`).join(' ')}</p>
+ <p style="margin:0"><strong>${r.score}점</strong> · ${msg}</p><p class="note" style="margin:4px 0 0">앱이 알아들은 말: ${esc(r.heard)||'(아무 말도 듣지 못했어요. 마이크 가까이에서 다시 해 보세요.)'}</p></div>`}
+function updLive(){const el=document.getElementById('live');if(el&&mic)el.textContent='듣는 중… '+(mic.finals+' '+mic.partial).trim()}
+function startMic(t){const m={target:t,finals:'',partial:''};
+ dict.start().catch(e=>{const c=e&&(e.code||e.message||e);if(mic===m)mic=null;render();if(c==='not_granted')toast('마이크 사용이 허락되지 않았어요. 주소창 왼쪽 자물쇠를 눌러 마이크를 "허용"으로 바꿔 주세요.');else if(c==='no_mic')toast('마이크를 찾지 못했어요. 마이크(또는 이어폰 마이크)가 연결되어 있는지 확인해 주세요.');else toast('마이크를 시작하지 못했어요. 다시 눌러 주세요.')});
+ try{ctts&&ctts.stop()}catch(_){}try{synth&&synth.cancel()}catch(_){}mic=m;render()}
+function stopMic(){const m=mic;if(!m||m.stopping)return;m.stopping=true;render();dict.stop().then(()=>finish(m),()=>finish(m))}
+function finish(m){if(!m||m.done)return;m.done=true;if(mic===m)mic=null;const heard=(m.finals+' '+m.partial).trim(),r=grade(m.target,heard);MR[m.target]=r;
+ S.checks=(S.checks||0)+1;const v=V.find(x=>x.en===m.target);if(v&&r.score>=70)S.reps[v.r]=(S.reps[v.r]||0)+1;mark();save();render()}
+
+let tt;function toast(m){const n=document.getElementById('toast');if(n){n.textContent=m;clearTimeout(tt);tt=setTimeout(()=>n.textContent='',4000)}}
+
+const list=()=>tag==='전체'?V:tag==='내 수준'?V.filter(v=>lvOf(v)<=(S.level||3)):tag==='외운 것 빼고'?V.filter(v=>!S.done.includes(v.r)):V.filter(v=>v.t===tag);
+const speedBar=()=>`<span class="speed"><button class="chip ${slow?'':'on'}" data-sp="0">보통 속도</button> <button class="chip ${slow?'on':''}" data-sp="1">천천히</button></span>`;
+
+function vVerse(){const L=list();if(!L.length)return bar()+`<p class="empty">이 묶음의 말씀을 모두 외웠어요. 다른 묶음을 골라 보세요.</p>`;
+ vi=(vi+L.length)%L.length;const v=L[vi],n=S.reps[v.r]||0,ch=v.en.split(/(?<=[,.;!?”])\s+/);
+ return bar()+`<article class="card"><div class="ref"><span>${v.r} · ${v.t} · ${LV[lvOf(v)]}</span><span>${vi+1} / ${L.length}</span></div>
+ <p class="verse en" lang="en">${esc(v.en)}</p><p class="ko">${esc(v.ko)}</p>
+ <div class="row"><button class="btn" data-say="all">${I_SPK}전체 듣기</button>
+ ${micBtn(v.en)}<button class="btn yel" data-rep>따라 말했어요</button>
+ <span class="dots" aria-label="따라 말하기 ${Math.min(n,3)}/3">${[0,1,2].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')} ${n}번</span></div>${micRes(v.en)}
+ <p class="note">끊어 듣기: 한 덩어리씩 듣고, 바로 소리 내어 똑같이 따라 하세요 (섀도잉).</p>
+ <div class="chunks">${ch.map((c,i)=>`<button class="en" lang="en" data-ch="${i}">${esc(c)}</button>`).join('')}</div>
+ <div class="talk"><h3>이 말씀에서 나온 일상 회화</h3><div class="row" style="justify-content:space-between"><span class="en" lang="en">${esc(v.tk)}</span><div class="row"><button class="btn ghost" data-say="tk">${I_SPK}듣기</button>${micBtn(v.tk)}</div></div><p class="ko" style="margin:4px 0 0">${esc(v.tko)}</p>${micRes(v.tk)}</div>
+ <div class="nav2"><button class="btn ghost" data-mv="-1">이전</button>
+ <button class="btn ${S.done.includes(v.r)?'ghost':''}" data-done>${S.done.includes(v.r)?'다시 연습할래요':'입에 붙었어요'}</button>
+ <button class="btn ghost" data-mv="1">다음</button></div></article>
+ ${micNote()}`}
+function micNote(){return dict?`<p class="note">'내 발음 체크'를 누르고 문장을 읽으면, 앱이 알아들은 단어는 초록색, 다르게 들린 단어는 빨간색으로 보여 줘요. 70점이 넘으면 '따라 말하기'에 저절로 한 번 더해져요.</p>`:`<p class="note">이 브라우저는 마이크 발음 체크를 지원하지 않아요. 컴퓨터의 Edge·크롬이나 안드로이드 크롬에서 열어 보세요. 그 밖에서는 휴대폰 녹음 앱으로 내 목소리를 녹음해 '전체 듣기'와 비교해 보세요.</p>`}
+function bar(){return `<div class="bar">${TAGS.map(t=>`<button class="chip ${t===tag?'on':''}" data-tag="${t}">${t}</button>`).join('')}${speedBar()}</div>`}
+
+function vDlg(){const d=D[di];return `<div class="bar">${D.map((x,i)=>`<button class="chip ${i===di?'on':''}" data-di="${i}">${x.n}</button>`).join('')}${speedBar()}</div>`+dlgCard()}
+function dlgCard(){const d=D[di];return `<article class="card"><div class="row" style="justify-content:space-between"><strong>${d.n}</strong><div class="row"><button class="btn" data-play>${I_SPK}상대 대사 차례로 듣기</button><button class="btn ghost" data-show>${showMe?'내 대사 가리기':'내 대사 모두 보기'}</button></div></div>
+ <p class="note" style="margin-top:8px">B가 나예요. 한국어를 보고 먼저 영어로 말해 본 뒤, 흐린 글자를 눌러 확인하세요.</p>
+ <div class="dlg">${d.l.map((l,i)=>{const me=l[0]==='B',h=me&&!showMe&&!(S._open||[]).includes(di+'-'+i);
+  return `<div class="ln ${me?'me':''}"><span class="who">${me?'나':'상대'}</span><div class="bub">${me?`<small>${esc(l[2])}</small>`:''}<span class="en ${h?'hid':''}" lang="en" data-open="${i}" ${h?'role="button" tabindex="0"':''}>${esc(l[1])}</span>${me?'':`<small>${esc(l[2])}</small>`}<button class="mini" data-ln="${i}">듣기</button>${me?micBtn(l[1],true)+micRes(l[1]):''}</div></div>`}).join('')}</div></article>`}
+
+function newEar(){const g=P[pi],p=g.w[Math.floor(Math.random()*g.w.length)],k=Math.random()<.5?0:1;ear={p,k,ans:null};}
+function vPron(){return `<div class="bar">${P.map((x,i)=>`<button class="chip ${i===pi?'on':''}" data-pi="${i}">${x.n}</button>`).join('')}${speedBar()}</div>`+earCard()+linkCard()}
+function earCard(){const g=P[pi];if(!ear)newEar();const e=S.ear[g.n]||[0,0];return `<article class="card"><div class="ref"><span>소리 구별하기 · ${g.n}</span><span>맞힌 수 ${e[0]} / ${e[1]}</span></div>
+ <p style="font-size:19px;font-weight:700;margin:12px 0 4px">들리는 단어를 고르세요.</p>
+ <button class="btn" data-ear>${I_SPK}다시 듣기</button>
+ <div class="pair">${ear.p.map((w,i)=>`<button class="${ear.ans===null?'':i===ear.k?'r':i===ear.ans?'w':''}" data-pick="${i}" lang="en">${w}</button>`).join('')}</div>
+ ${ear.ans!==null?`<div class="row"><strong style="color:${ear.ans===ear.k?'var(--ok)':'var(--bad)'}">${ear.ans===ear.k?'맞았어요!':'아쉬워요. 정답은 '+ear.p[ear.k]}</strong><button class="btn ghost" data-sw="0">${ear.p[0]} 듣기</button><button class="btn ghost" data-sw="1">${ear.p[1]} 듣기</button><button class="btn yel" data-next>다음 문제</button></div>`:''}
+ <div class="tip"><strong>입 모양</strong><br>${g.tip}</div>
+ <div class="row"><span class="en" lang="en" style="font-weight:700;font-size:19px">${esc(g.v)}</span><button class="btn ghost" data-sv>${I_SPK}말씀으로 연습</button></div></article>`}
+function linkCard(){return `<article class="card" style="margin-top:18px"><strong>소리 이어 말하기 (연음)</strong><p class="note" style="margin-top:4px">원어민은 단어를 하나씩 끊지 않고 이어서 말해요. 한글은 비슷한 소리를 적은 것이니 꼭 들어 보고 따라 하세요.</p>
+ <table>${LINK.map((x,i)=>`<tr><td class="en" lang="en" style="font-weight:700">${esc(x[0])}</td><td>${esc(x[1])}</td><td style="text-align:right"><button class="mini" data-lk="${i}">듣기</button></td></tr>`).join('')}</table></article>`}
+
+function vMine(){return `<article class="card"><strong>내가 쓰고 싶은 문장 저장하기</strong><p class="note" style="margin-top:4px">좋아하는 말씀이나 실제로 말해 보고 싶은 문장을 넣어 두고 매일 들으며 따라 하세요.</p>
+ <form id="f"><label for="fe">영어 문장</label><input id="fe" lang="en" required placeholder="The Lord is my shepherd.">
+ <label for="fk">뜻 / 메모</label><input id="fk" placeholder="여호와는 나의 목자시니 (시편 23:1)">
+ <div class="row" style="margin-top:14px"><button class="btn">저장</button>${speedBar()}</div></form></article>
+ <div style="margin-top:14px">${S.mine.length?S.mine.map((m,i)=>`<div class="item"><div><div class="en" lang="en" style="font-weight:700;font-size:18px">${esc(m.en)}</div><div class="ko" style="margin:0">${esc(m.ko)}</div></div><div class="row" style="flex:none"><button class="mini" data-my="${i}">듣기</button><button class="mini" data-del="${i}" style="color:var(--bad)">삭제</button></div></div>`).join(''):'<p class="empty">아직 저장한 문장이 없어요.</p>'}</div>`}
+
+function vLvl(){if(!lt)newTest();
+ const intro=`<p class="note" style="margin-top:4px">문장을 듣고 뜻을 고르세요. 6문제는 점점 어려워져요. 모르면 '잘 모르겠어요'를 누르세요. 결과에 맞춰 연습할 말씀의 길이와 속도가 정해져요.</p>`;
+ if(lt.i<LQ.length){const q=LQ[lt.i];return `<article class="card"><div class="ref"><span>수준 진단 · 듣기</span><span>${lt.i+1} / ${LQ.length+1}</span></div>${intro}
+  <div class="row" style="margin:10px 0"><button class="btn" data-lq>${I_SPK}문장 듣기</button><button class="btn ghost" data-lslow>천천히 듣기</button></div>
+  <div class="dlg">${lt.ord[lt.i].map(k=>`<button class="chip" style="text-align:start;border-radius:14px;padding:12px 16px;${lt.ans===null?'':k===0?'border-color:var(--ok);color:var(--ok)':k===lt.ans?'border-color:var(--bad);color:var(--bad)':''}" data-la="${k}">${esc(q[1][k])}</button>`).join('')}
+  <button class="chip" style="border-radius:14px" data-la="-1">잘 모르겠어요</button></div>
+  ${lt.ans!==null?`<div class="row" style="margin-top:14px"><span class="en" lang="en" style="font-weight:700;font-size:19px">${esc(q[0])}</span><button class="btn yel" data-lnext>다음</button></div>`:''}</article>`}
+ if(lt.i===LQ.length)return `<article class="card"><div class="ref"><span>수준 진단 · 말하기</span><span>${LQ.length+1} / ${LQ.length+1}</span></div><p style="font-size:20px;font-weight:700">${SELF[0]}</p><div class="dlg">${SELF[1].map((s,i)=>`<button class="chip" style="border-radius:14px;padding:12px 16px;text-align:start" data-self="${i}">${s}</button>`).join('')}</div></article>`;
+ const L=S.level,desc=['','짧고 쉬운 말씀부터 천천히 따라 말해요. 하루 3구절, 구절마다 3번 이상 소리 내어 읽기를 목표로 해요.','짧은 말씀과 중간 길이 말씀을 보통 속도로 연습해요. 대화 연습에서 내 대사를 가리고 먼저 말해 보세요.','긴 말씀까지 모두 열려요. 끊어 듣기 없이 전체 듣기로 섀도잉하고, 일상 회화 문장을 실제 대화에 써 보세요.'][L];
+ return `<article class="card"><div class="ref"><span>진단 결과</span><span>듣기 ${lt.score} / ${LQ.length}</span></div><p class="verse">내 수준: ${LV[L]}</p><p>${desc}</p>
+ <div class="row"><button class="btn" data-t2="today">오늘의 15분 시작하기</button><button class="btn ghost" data-retest>다시 진단하기</button></div>
+ <p class="note">듣기와 말하기 자기 점검으로 정한 대략의 기준이에요. 한 달쯤 연습한 뒤 다시 진단해 보세요.</p></article>`}
+
+// 오늘의 15분 코스: 날짜에 따라 내용이 바뀌고, 내 수준의 말씀만 나와요
+const DAY=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const STEPS=[['귀 풀기',3,'헷갈리는 소리를 듣고 골라요. 틀려도 괜찮아요. 두 단어를 번갈아 들으며 입 모양 설명대로 따라 해 보세요.'],['말씀 섀도잉',5,'구절마다 덩어리로 끊어 듣고 바로 따라 말한 뒤, 전체를 3번 따라 말해요. 목소리 높낮이와 강세까지 흉내 내세요.'],['일상 회화',2,'말씀에서 나온 회화 표현을 듣고 따라 한 다음, 내 상황에 맞는 문장을 하나 만들어 소리 내어 말해요.'],['대화 연습',4,'상대 대사를 듣고, 내(B) 대사는 한국어만 보고 먼저 영어로 말해요. 그다음 흐린 글자를 눌러 확인해요.'],['어제 복습',1,'어제 연습한 말씀을 듣지 말고 먼저 기억해서 말해 본 뒤, 들어서 확인해요.']];
+function course(){const lv=S.level||2,L=V.filter(v=>lvOf(v)<=lv),k=lv===3?3:2;return{vs:[...Array(k)].map((_,j)=>L[(DAY*k+j)%L.length]),prev:L[((DAY-1)*k)%L.length],d:DAY%D.length,p:DAY%P.length}}
+function cState(){if(!S.course||S.course.date!==today)S.course={date:today,step:0,done:false};return S.course}
+let stepStart=Date.now();
+function vToday(){
+ if(!S.level)return `<article class="card"><p class="verse">먼저 내 수준을 알아봐요</p><p>2분짜리 수준 진단을 하면, 그 수준에 맞는 말씀으로 매일 15분 코스가 만들어져요.</p><button class="btn" data-t2="lvl">수준 진단 하러 가기</button></article>`;
+ const c=course(),C=cState();if(pi!==c.p){pi=c.p;ear=null}if(di!==c.d){di=c.d;showMe=false;S._open=[]}
+ const pills=`<div class="bar">${STEPS.map((s,i)=>`<button class="chip ${i===C.step&&!C.done?'on':''}" data-cstep="${i}">${i<C.step||C.done?'✓ ':''}${i+1}. ${s[0]} ${s[1]}분</button>`).join('')}${speedBar()}</div>`;
+ if(C.done)return pills+`<article class="card"><p class="verse">오늘의 15분 완료!</p><p>${streak()}일째 이어서 공부하고 있어요. 내일은 새 말씀과 새 대화가 기다리고 있어요.</p><p class="note">더 하고 싶으면 '말씀 따라 말하기'나 '발음 귀 훈련' 탭에서 자유롭게 연습하세요.</p><button class="btn ghost" data-cstep="0">오늘 코스 처음부터 다시</button></article>`;
+ const s=STEPS[C.step];let body='';
+ if(C.step===0)body=earCard();
+ else if(C.step===1)body=c.vs.map((v,i)=>{const n=S.reps[v.r]||0;return `<article class="card" style="margin-bottom:14px"><div class="ref"><span>${v.r}</span><span>${LV[lvOf(v)]}</span></div><p class="verse en" lang="en" style="font-size:clamp(21px,4vw,28px)">${esc(v.en)}</p><p class="ko">${esc(v.ko)}</p>
+  <div class="chunks">${v.en.split(/(?<=[,.;!?”])\s+/).map(ch=>`<button class="en" lang="en" data-ch>${esc(ch)}</button>`).join('')}</div>
+  <div class="row"><button class="btn" data-cs="${i}">${I_SPK}전체 듣기</button>${micBtn(v.en)}<button class="btn yel" data-crep="${i}">따라 말했어요</button><span class="dots">${[0,1,2].map(j=>`<i class="${j<n?'f':''}"></i>`).join('')} ${n}번</span></div>${micRes(v.en)}</article>`}).join('')+micNote();
+ else if(C.step===2)body=`<article class="card">${c.vs.map((v,i)=>`<div class="item"><div><div class="en" lang="en" style="font-weight:700;font-size:20px">${esc(v.tk)}</div><div class="ko" style="margin:0">${esc(v.tko)}</div><small class="note">← ${v.r}</small>${micRes(v.tk)}</div><div class="row" style="flex:none"><button class="btn ghost" data-ctk="${i}">${I_SPK}듣기</button>${micBtn(v.tk)}</div></div>`).join('')}
+  <div class="tip">이렇게 해 보세요: 위 표현 하나를 골라 내 이야기로 바꿔 말해요. 예) "You can do this!" → "I can do this. I can speak English!"</div></article>`;
+ else if(C.step===3)body=dlgCard();
+ else body=`<article class="card"><p class="note" style="margin-top:0">한국어 뜻만 보고 먼저 영어로 말해 보세요.</p><p style="font-size:19px;font-weight:700">${esc(c.prev.ko)}</p><p class="en ${showMe?'':'hid'}" lang="en" style="font-size:22px;font-weight:700" data-rev role="button" tabindex="0">${esc(c.prev.en)}</p><div class="row"><button class="btn" data-cprev>${I_SPK}듣고 확인</button>${micBtn(c.prev.en)}<button class="btn ghost" data-rev>${showMe?'가리기':'정답 보기'}</button></div>${micRes(c.prev.en)}</article>`;
+ return pills+`<div class="row" style="justify-content:space-between;margin-bottom:10px"><strong style="font-size:20px">${C.step+1}단계 · ${s[0]}</strong><strong id="clock" style="color:var(--acc)"></strong></div><p class="note" style="margin:0 0 14px">${s[2]}</p>`+body+
+ `<div class="nav2"><button class="btn ghost" data-cgo="-1" ${C.step?'':'disabled'}>이전 단계</button><button class="btn yel" data-cgo="1">${C.step===STEPS.length-1?'오늘 코스 끝내기':'다음 단계'}</button></div>`}
+function tick(){const el=document.getElementById('clock');if(!el||!S.course||S.course.done)return;const sec=STEPS[S.course.step][1]*60-Math.floor((Date.now()-stepStart)/1000);
+ el.textContent=sec>0?`남은 시간 ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:'시간 끝! 다음 단계로 가요';}
+setInterval(tick,1000);
+
+const app=document.getElementById('app');
+function vLogin(){const us=users();return `<article class="card" style="max-width:520px;margin:auto"><p class="verse" style="margin-top:0">별명으로 시작하기</p>
+ <p>비밀번호 없이 별명만 넣으면 돼요. 별명마다 공부 기록이 따로 쌓여서, 한 컴퓨터를 여러 사람이 함께 써도 괜찮아요.</p>
+ <form id="lf"><label for="nick">별명</label><input id="nick" maxlength="12" autocomplete="nickname" placeholder="예) 수민" required>
+ <div class="row" style="margin-top:14px"><button class="btn">시작하기</button></div></form>
+ ${us.length?`<p style="font-weight:700;margin:22px 0 8px">이 기기에서 쓴 별명</p><div class="row">${us.map(u=>`<button class="chip" data-user="${esc(u)}">${esc(u)}</button>`).join('')}</div>`:''}
+ <p class="note">기록은 지금 쓰는 이 기기(브라우저)에만 저장돼요. 휴대폰과 컴퓨터의 기록은 따로 쌓여요.</p></article>`}
+function login(n){n=String(n).trim().slice(0,12);if(!n)return;NICK=n;LS.set('wordEng.cur',n);const us=users().filter(x=>x!==n);us.unshift(n);LS.set('wordEng.users',JSON.stringify(us.slice(0,20)));
+ S=loadS();tab=S.level?'today':'lvl';tag=S.level?'내 수준':'전체';slow=S.level===1;vi=0;lt=null;ear=null;S._open=[];pickVoice();render()}
+function logout(){if(mic)stopMic();try{synth&&synth.cancel()}catch(_){}NICK='';LS.set('wordEng.cur','');S=blank();tab='login';render()}
+document.getElementById('stats').addEventListener('click',e=>{if(e.target.closest('[data-logout]'))logout()});
+
+function render(){MT=[];const nav=document.getElementById('tabs');nav.hidden=!NICK;
+ if(!NICK){app.innerHTML=vLogin();document.getElementById('stats').innerHTML='';return}
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===tab));app.innerHTML=voiceBar()+({lvl:vLvl,today:vToday,verse:vVerse,dlg:vDlg,pron:vPron,mine:vMine})[tab]()+'<p id="toast" class="note" role="status" aria-live="polite"></p>';stats();tick()}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;try{synth&&synth.cancel()}catch(_){}try{ctts&&ctts.stop()}catch(_){}if(mic)stopMic();render()};
+
+app.addEventListener('click',e=>{const b=e.target.closest('button,[data-open],[data-rev],[data-w]');if(!b)return;const d=b.dataset,L=list(),v=L[vi];
+ if(d.user!==undefined){login(d.user);return}
+ if(d.mic!==undefined){const t=MT[+d.mic];if(mic&&mic.target===t)stopMic();else if(!mic)startMic(t);else toast('먼저 지금 듣고 있는 마이크를 멈춰 주세요.')}
+ else if(d.w!==undefined){if(d.w)say(d.w)}
+ else if(d.vtest!==undefined)say('Hi, nice to meet you. How’s it going?')
+ else if(d.t2){tab=d.t2;render()}
+ else if(d.cstep!==undefined){const C=cState();C.step=+d.cstep;C.done=false;stepStart=Date.now();showMe=false;save();render()}
+ else if(d.cgo){const C=cState();C.step+=+d.cgo;stepStart=Date.now();showMe=false;if(C.step>=STEPS.length){C.step=STEPS.length-1;C.done=true;mark()}save();render();window.scrollTo(0,0)}
+ else if(d.cs)say(course().vs[+d.cs].en)
+ else if(d.crep){const v=course().vs[+d.crep];S.reps[v.r]=(S.reps[v.r]||0)+1;mark();save();render()}
+ else if(d.ctk)say(course().vs[+d.ctk].tk)
+ else if(d.cprev!==undefined)say(course().prev.en)
+ else if(d.rev!==undefined){showMe=!showMe;render()}
+ else if(d.lq!==undefined)say(LQ[lt.i][0])
+ else if(d.lslow!==undefined){const o=slow;slow=true;say(LQ[lt.i][0]);slow=o}
+ else if(d.la!==undefined&&lt.ans===null){lt.ans=+d.la;if(lt.ans===0)lt.score++;render()}
+ else if(d.lnext!==undefined){lt.i++;lt.ans=null;render();if(lt.i<LQ.length)say(LQ[lt.i][0])}
+ else if(d.self){const t=lt.score+(+d.self);S.level=t<=3?1:t<=6?2:3;slow=S.level===1;tag='내 수준';vi=0;lt.i++;mark();save();render()}
+ else if(d.go!==undefined){tab='verse';render()}
+ else if(d.retest!==undefined){newTest();render()}
+ else if(d.sp!==undefined){slow=d.sp==='1';render()}
+ else if(d.tag){tag=d.tag;vi=0;render()}
+ else if(d.mv){vi+=+d.mv;render()}
+ else if(d.say==='all')say(v.en)
+ else if(d.say==='tk')say(v.tk)
+ else if(d.ch!==undefined)say(b.textContent,null,b)
+ else if(d.rep!==undefined){S.reps[v.r]=(S.reps[v.r]||0)+1;mark();save();render()}
+ else if(d.done!==undefined){const k=S.done.indexOf(v.r);k<0?S.done.push(v.r):S.done.splice(k,1);mark();save();if(k<0&&tag==='외운 것 빼고'){}else if(k<0)vi++;render()}
+ else if(d.di){di=+d.di;showMe=false;S._open=[];render()}
+ else if(d.show!==undefined){showMe=!showMe;render()}
+ else if(d.open!==undefined){S._open=(S._open||[]).concat(di+'-'+d.open);render()}
+ else if(d.ln){say(D[di].l[+d.ln][1]);mark()}
+ else if(d.play!==undefined){const ls=D[di].l;let i=0;const go=()=>{while(i<ls.length&&ls[i][0]!=='A')i++;if(i<ls.length){const t=ls[i++][1];say(t,()=>setTimeout(go,2600))}};go();mark()}
+ else if(d.pi){pi=+d.pi;ear=null;render();say(ear.p[ear.k])}
+ else if(d.ear!==undefined)say(ear.p[ear.k])
+ else if(d.pick!==undefined&&ear.ans===null){ear.ans=+d.pick;const g=P[pi].n,e=S.ear[g]||[0,0];e[1]++;if(ear.ans===ear.k)e[0]++;S.ear[g]=e;mark();save();render()}
+ else if(d.sw)say(ear.p[+d.sw])
+ else if(d.next!==undefined){newEar();render();say(ear.p[ear.k])}
+ else if(d.sv!==undefined)say(P[pi].v.replace(/\(.*\)/,''))
+ else if(d.lk)say(LINK[+d.lk][0].split('→')[0].trim())
+ else if(d.my)say(S.mine[+d.my].en)
+ else if(d.del){S.mine.splice(+d.del,1);save();render()}
+});
+app.addEventListener('change',e=>{if(e.target.id==='cvs'){const k=e.target.value;if(k==='browser')S.vmode='browser';else{S.vmode='claude';S.cvoice=k}save();render();say('Hi, nice to meet you. How’s it going?');return}
+ if(e.target.id==='vs'){voice=voices.find(v=>v.name===e.target.value)||voice;S.voice=voice&&voice.name;save();render();say('Hi, nice to meet you. How’s it going?')}});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.dataset.open!==undefined||e.target.dataset.w!==undefined||e.target.dataset.rev!==undefined))e.target.click()});
+app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='lf'){login(document.getElementById('nick').value);return}const en=document.getElementById('fe').value.trim(),ko=document.getElementById('fk').value.trim();if(!en)return;S.mine.unshift({en,ko});save();render()});
+document.addEventListener('keydown',e=>{if(tab!=='verse'||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'){vi++;render()}if(e.key==='ArrowLeft'){vi--;render()}});
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice;setTimeout(pickVoice,800)}
+render();
+// 웹사이트용 마이크: 브라우저의 음성 인식(Edge·크롬)을 앱의 발음 체크에 연결
+function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+ let r=null,stopRes=null;const cb={p(){},f(){},s(){}};
+ return{onPartial:f=>{cb.p=f},onFinal:f=>{cb.f=f},onState:f=>{cb.s=f},
+  start(){return new Promise((res,rej)=>{try{r=new SR();r.lang='en-US';r.interimResults=true;r.continuous=true;
+   r.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)cb.f({text:t});else it+=t}cb.p({text:it})};
+   r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')rej({code:'not_granted'});else if(e.error==='audio-capture')rej({code:'no_mic'})};
+   r.onstart=()=>{cb.s({state:'listening'});res()};
+   r.onend=()=>{r=null;cb.s({state:'idle',reason:'stopped'});if(stopRes){stopRes();stopRes=null}};
+   r.start()}catch(e){rej({code:'failed'})}})},
+  stop(){return new Promise(res=>{if(!r)return res();stopRes=res;try{r.stop()}catch(e){res()}})}}}
+function hookDict(x){dict=x;
+ x.onPartial(({text})=>{if(mic){mic.partial=text||'';updLive()}});
+ x.onFinal(({text})=>{if(mic){mic.finals+=' '+(text||'');mic.partial='';updLive()}});
+ x.onState(({state})=>{if(state==='idle'&&mic&&!mic.stopping)finish(mic)});
+ render()}
+{const w=webDict();if(w)hookDict(w)}
+}
+</script>
+</body>
+</html>

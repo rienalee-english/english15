@@ -174,6 +174,11 @@ const blank=()=>({done:[],reps:{},mine:[],days:[],ear:{}});
 function loadS(){let s=blank();try{const x=JSON.parse(LS.get('wordEng1:'+NICK));if(x)s=Object.assign(s,x)}catch(e){}return s}
 let S=NICK?loadS():blank();
 const save=()=>{if(NICK)LS.set('wordEng1:'+NICK,JSON.stringify(S))};
+// 관리자 구글 시트로 공부 기록 보내기 (주소가 비어 있으면 아무것도 보내지 않아요)
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxWxYyKhZRBXWLvybgvFVnCFL4QsaugQuWPJd8WuDf-HHP1FkOXHjcJGxBdcwQJTexrmA/exec';
+function report(ev,info){if(!SHEET_URL||!NICK)return;
+ const body=JSON.stringify({nick:NICK,ev,info:info||'',streak:streak(),level:LV[S.level]||'-',courses:(S.cdays||[]).length,reps:Object.values(S.reps).reduce((a,b)=>a+b,0),checks:S.checks||0,lastScore:S.lastScore==null?'':S.lastScore,done:S.done.length});
+ try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).catch(()=>{})}catch(e){}}
 const today=new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tab=!NICK?'login':S.level?'today':'lvl',tag=S.level?'내 수준':'전체',vi=0,slow=S.level===1,di=0,showMe=false,pi=0,ear=null,dShowAll=false;
@@ -224,7 +229,7 @@ function startMic(t){const m={target:t,finals:'',partial:''};
  try{ctts&&ctts.stop()}catch(_){}try{synth&&synth.cancel()}catch(_){}mic=m;render()}
 function stopMic(){const m=mic;if(!m||m.stopping)return;m.stopping=true;render();dict.stop().then(()=>finish(m),()=>finish(m))}
 function finish(m){if(!m||m.done)return;m.done=true;if(mic===m)mic=null;const heard=(m.finals+' '+m.partial).trim(),r=grade(m.target,heard);MR[m.target]=r;
- S.checks=(S.checks||0)+1;const v=V.find(x=>x.en===m.target);if(v&&r.score>=70)S.reps[v.r]=(S.reps[v.r]||0)+1;mark();save();render()}
+ S.checks=(S.checks||0)+1;S.lastScore=r.score;const v=V.find(x=>x.en===m.target);if(v&&r.score>=70)S.reps[v.r]=(S.reps[v.r]||0)+1;mark();save();render();report('발음 체크',r.score+'점 · '+m.target.slice(0,40))}
 
 let tt;function toast(m){const n=document.getElementById('toast');if(n){n.textContent=m;clearTimeout(tt);tt=setTimeout(()=>n.textContent='',4000)}}
 
@@ -317,9 +322,10 @@ function vLogin(){const us=users();return `<article class="card" style="max-widt
  <form id="lf"><label for="nick">별명</label><input id="nick" maxlength="12" autocomplete="nickname" placeholder="예) 수민" required>
  <div class="row" style="margin-top:14px"><button class="btn">시작하기</button></div></form>
  ${us.length?`<p style="font-weight:700;margin:22px 0 8px">이 기기에서 쓴 별명</p><div class="row">${us.map(u=>`<button class="chip" data-user="${esc(u)}">${esc(u)}</button>`).join('')}</div>`:''}
- <p class="note">기록은 지금 쓰는 이 기기(브라우저)에만 저장돼요. 휴대폰과 컴퓨터의 기록은 따로 쌓여요.</p></article>`}
+ <p class="note">기록은 지금 쓰는 이 기기(브라우저)에 저장돼요. 휴대폰과 컴퓨터의 기록은 따로 쌓여요.</p>
+ <p class="tip">함께 공부를 응원하려고, <strong>별명과 공부 기록(접속 날짜, 수준, 연속 일수, 발음 점수)</strong>을 사이트 관리자가 볼 수 있어요. 실명 대신 별명을 써도 괜찮아요.</p></article>`}
 function login(n){n=String(n).trim().slice(0,12);if(!n)return;NICK=n;LS.set('wordEng.cur',n);const us=users().filter(x=>x!==n);us.unshift(n);LS.set('wordEng.users',JSON.stringify(us.slice(0,20)));
- S=loadS();tab=S.level?'today':'lvl';tag=S.level?'내 수준':'전체';slow=S.level===1;vi=0;lt=null;ear=null;S._open=[];pickVoice();render()}
+ S=loadS();tab=S.level?'today':'lvl';tag=S.level?'내 수준':'전체';slow=S.level===1;vi=0;lt=null;ear=null;S._open=[];pickVoice();render();report('들어옴')}
 function logout(){if(mic)stopMic();try{synth&&synth.cancel()}catch(_){}NICK='';LS.set('wordEng.cur','');S=blank();tab='login';render()}
 document.getElementById('stats').addEventListener('click',e=>{if(e.target.closest('[data-logout]'))logout()});
 
@@ -335,7 +341,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button,[data-open],[d
  else if(d.vtest!==undefined)say('Hi, nice to meet you. How’s it going?')
  else if(d.t2){tab=d.t2;render()}
  else if(d.cstep!==undefined){const C=cState();C.step=+d.cstep;C.done=false;stepStart=Date.now();showMe=false;save();render()}
- else if(d.cgo){const C=cState();C.step+=+d.cgo;stepStart=Date.now();showMe=false;if(C.step>=STEPS.length){C.step=STEPS.length-1;C.done=true;mark()}save();render();window.scrollTo(0,0)}
+ else if(d.cgo){const C=cState();C.step+=+d.cgo;stepStart=Date.now();showMe=false;if(C.step>=STEPS.length){C.step=STEPS.length-1;C.done=true;mark();S.cdays=S.cdays||[];if(!S.cdays.includes(today))S.cdays.push(today);save();report('15분 코스 완료')}save();render();window.scrollTo(0,0)}
  else if(d.cs)say(course().vs[+d.cs].en)
  else if(d.crep){const v=course().vs[+d.crep];S.reps[v.r]=(S.reps[v.r]||0)+1;mark();save();render()}
  else if(d.ctk)say(course().vs[+d.ctk].tk)
@@ -345,7 +351,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button,[data-open],[d
  else if(d.lslow!==undefined){const o=slow;slow=true;say(LQ[lt.i][0]);slow=o}
  else if(d.la!==undefined&&lt.ans===null){lt.ans=+d.la;if(lt.ans===0)lt.score++;render()}
  else if(d.lnext!==undefined){lt.i++;lt.ans=null;render();if(lt.i<LQ.length)say(LQ[lt.i][0])}
- else if(d.self){const t=lt.score+(+d.self);S.level=t<=3?1:t<=6?2:3;slow=S.level===1;tag='내 수준';vi=0;lt.i++;mark();save();render()}
+ else if(d.self){const t=lt.score+(+d.self);S.level=t<=3?1:t<=6?2:3;slow=S.level===1;tag='내 수준';vi=0;lt.i++;mark();save();render();report('수준 진단',LV[S.level]+' (듣기 '+lt.score+'/'+LQ.length+')')}
  else if(d.go!==undefined){tab='verse';render()}
  else if(d.retest!==undefined){newTest();render()}
  else if(d.sp!==undefined){slow=d.sp==='1';render()}
